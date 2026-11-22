@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Understanding Cybersecurity: The Digital Shield Protecting Our Online Lives">
+  <title>Cybersecurity Essentials | Digital Protection Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0f1a;
+      --bg-elevated: #111827;
+      --fg: #e8edf5;
+      --fg-muted: #8b97a9;
+      --accent: #00d4aa;
+      --accent-dim: #00d4aa22;
+      --card: #151e2e;
+      --border: #243044;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --transition: 0.2s ease;
+      --shadow: 0 4px 24px rgba(0,0,0,0.3);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.4);
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --bg-elevated: #ffffff;
+        --fg: #1e293b;
+        --fg-muted: #64748b;
+        --accent: #059669;
+        --accent-dim: #0596691a;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --shadow: 0 4px 24px rgba(15,23,42,0.08);
+        --shadow-lg: 0 12px 48px rgba(15,23,42,0.12);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #0a0f1a;
+      color: var(--fg);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    @media (prefers-color-scheme: light) {
+      body {
+        background: #f8fafc;
+      }
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    header {
+      padding: 6rem 0 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: 
+        linear-gradient(180deg, rgba(10,15,26,0.85) 0%, rgba(10,15,26,0.6) 50%, rgba(10,15,26,0.9) 100%),
+        url('photos/cy.jpg') center/cover no-repeat;
+    }
+
+    @media (prefers-color-scheme: light) {
+      header {
+        background: 
+          linear-gradient(180deg, rgba(248,250,252,0.85) 0%, rgba(248,250,252,0.6) 50%, rgba(248,250,252,0.9) 100%),
+          url('photos/cy.jpg') center/cover no-repeat;
+      }
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 30%, rgba(10,15,26,0.4) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @media (prefers-color-scheme: light) {
+      header::before {
+        background: radial-gradient(ellipse at center, transparent 30%, rgba(248,250,252,0.4) 100%);
+      }
+    }
+
+    header .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-dim);
+      color: var(--accent);
+      padding: 0.5rem 1rem;
+      border-radius: 100px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--accent);
+    }
+
+    .badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.1); }
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      color: var(--fg);
+      text-shadow: 0 2px 24px rgba(0,0,0,0.4);
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      color: var(--fg-muted);
+      font-weight: 400;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    main {
+      padding: 2rem 0 4rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent-dim);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .section-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke-width: 2;
+    }
+
+    .section-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+      opacity: 0.3;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .intro {
+      font-size: 1.1rem;
+      color: var(--fg-muted);
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      border-left: 4px solid var(--accent);
+    }
+
+    .section-image {
+      margin: 2rem 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .section-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 400px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .section-image:hover img {
+      transform: scale(1.02);
+    }
+
+    .ciad-triads {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .tria-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tria-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .tria-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+    }
+
+    .tria-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-dim);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .tria-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .tria-card p {
+      color: var(--fg-muted);
+      font-size: 0.95rem;
+    }
+
+    .threats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .threat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .threat-card:hover {
+      border-color: var(--danger);
+      box-shadow: var(--shadow);
+    }
+
+    .threat-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .threat-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(239,68,68,0.15);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--danger);
+      flex-shrink: 0;
+    }
+
+    .threat-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .threat-card p {
+      color: var(--fg-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .strategies {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .strategy-item {
+      display: flex;
+      gap: 1.25rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .strategy-item:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .strategy-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--accent);
+      opacity: 0.2;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 0.25rem;
+    }
+
+    .strategy-content h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .strategy-content p {
+      color: var(--fg-muted);
+    }
+
+    .habits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .habit-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      transition: var(--transition);
+    }
+
+    .habit-item:hover {
+      border-color: var(--accent);
+    }
+
+    .habit-number {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      color: var(--bg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+      margin-top: 0.125rem;
+    }
+
+    .habit-content h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .habit-content p {
+      color: var(--fg-muted);
+      font-size: 0.9rem;
+    }
+
+    .careers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .career-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .career-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+    }
+
+    .career-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--accent-dim);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: var(--accent);
+    }
+
+    .career-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .career-card .role-type {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .career-card p {
+      color: var(--fg-muted);
+      font-size: 0.9rem;
+    }
+
+    .cta-section {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: linear-gradient(135deg, var(--card) 0%, var(--bg-elevated) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-top: 2rem;
+    }
+
+    .cta-section h2 {
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      color: var(--fg-muted);
+      margin-bottom: 1.5rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.75rem;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,212,170,0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: none;
+    }
+
+    footer {
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--fg-muted);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    svg {
+      width: 24px;
+      height: 24px;
+      stroke-width: 2;
+      stroke: currentColor;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tria-icon svg, .career-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .threat-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 3rem 0 2rem; }
+      .ciad-triads { grid-template-columns: 1fr; }
+      .strategy-item { flex-direction: column; gap: 0.75rem; }
+      .strategy-number { display: none; }
+      .habit-item { flex-direction: column; gap: 0.75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Techy reveal: Decode/glitch effect */
+    .reveal-decode {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reveal-decode::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      animation: scanline-decode 1.2s ease-out forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .reveal-decode.visible {
+      opacity: 1;
+      transform: translateY(0);
+      animation: decode-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .reveal-decode.visible::before {
+      animation: scanline-decode 1.2s ease-out forwards;
+    }
+
+    @keyframes decode-in {
+      0% { 
+        clip-path: inset(0 100% 0 0);
+        filter: blur(4px);
+      }
+      30% {
+        filter: blur(2px);
+      }
+      60% {
+        clip-path: inset(0 40% 0 0);
+        filter: blur(1px);
+      }
+      100% { 
+        clip-path: inset(0 0 0 0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes scanline-decode {
+      0% { top: -2px; opacity: 0; transform: translateX(-100%); }
+      20% { opacity: 1; transform: translateX(0); }
+      80% { opacity: 1; transform: translateX(100%); }
+      100% { top: 100%; opacity: 0; transform: translateX(200%); }
+    }
+
+    /* Techy reveal: Terminal typewriter */
+    .reveal-terminal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      overflow: hidden;
+    }
+
+    .reveal-terminal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      animation: terminal-reveal 1s steps(20, end) forwards;
+    }
+
+    @keyframes terminal-reveal {
+      0% { width: 0; border-right: 2px solid var(--accent); }
+      100% { width: 100%; border-right: 2px solid transparent; }
+    }
+
+    /* Techy reveal: Data stream */
+    .reveal-stream {
+      opacity: 0;
+      transform: translateX(-50px) skewX(-5deg);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-stream.visible {
+      opacity: 1;
+      transform: translateX(0) skewX(0);
+      animation: stream-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes stream-in {
+      0% { 
+        clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%);
+        filter: hue-rotate(180deg);
+      }
+      50% {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        filter: hue-rotate(90deg);
+      }
+      100% { 
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        filter: hue-rotate(0deg);
+      }
+    }
+
+    /* Techy reveal: Grid assemble */
+    .reveal-grid {
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-grid.visible {
+      opacity: 1;
+      transform: scale(1);
+      animation: grid-assemble 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes grid-assemble {
+      0% { 
+        transform: scale(0.85);
+        filter: drop-shadow(0 0 0 var(--accent));
+      }
+      40% {
+        transform: scale(1.02);
+        filter: drop-shadow(0 0 20px var(--accent));
+      }
+      100% { 
+        transform: scale(1);
+        filter: drop-shadow(0 0 0 var(--accent));
+      }
+    }
+
+    /* Techy reveal: Glitch blocks */
+    .reveal-glitch {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .reveal-glitch::before,
+    .reveal-glitch::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .reveal-glitch.visible {
+      opacity: 1;
+      transform: translateY(0);
+      animation: glitch-blocks 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .reveal-glitch.visible::before {
+      animation: glitch-block-1 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .reveal-glitch.visible::after {
+      animation: glitch-block-2 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes glitch-blocks {
+      0% { clip-path: inset(0 0 0 0); }
+      15% { clip-path: inset(10% 0 85% 0); transform: translateX(-4px); }
+      30% { clip-path: inset(40% 0 55% 0); transform: translateX(4px); }
+      45% { clip-path: inset(70% 0 25% 0); transform: translateX(-2px); }
+      60% { clip-path: inset(20% 0 75% 0); transform: translateX(2px); }
+      75% { clip-path: inset(50% 0 45% 0); transform: translateX(-1px); }
+      100% { clip-path: inset(0 0 0 0); transform: translateX(0); }
+    }
+
+    @keyframes glitch-block-1 {
+      0% { opacity: 0; clip-path: inset(0 0 100% 0); }
+      20% { opacity: 0.3; clip-path: inset(0 0 60% 0); }
+      40% { opacity: 0.1; clip-path: inset(20% 0 40% 0); }
+      100% { opacity: 0; clip-path: inset(0 0 0 0); }
+    }
+
+    @keyframes glitch-block-2 {
+      0% { opacity: 0; clip-path: inset(100% 0 0 0); }
+      20% { opacity: 0.3; clip-path: inset(40% 0 0 0); }
+      40% { opacity: 0.1; clip-path: inset(60% 0 0 0); }
+      100% { opacity: 0; clip-path: inset(0 0 0 0); }
+    }
+
+    /* Techy reveal: Slide with scanline */
+    .reveal-slide-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-slide-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+      animation: slide-scan-left 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slide-scan-left {
+      0% { clip-path: inset(0 100% 0 0); }
+      50% { clip-path: inset(0 50% 0 0); }
+      100% { clip-path: inset(0 0 0 0); }
+    }
+
+    .reveal-slide-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-slide-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+      animation: slide-scan-right 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slide-scan-right {
+      0% { clip-path: inset(0 0 0 100%); }
+      50% { clip-path: inset(0 0 0 50%); }
+      100% { clip-path: inset(0 0 0 0); }
+    }
+
+    /* Techy reveal: Scale with pulse */
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-scale.visible {
+      opacity: 1;
+      transform: scale(1);
+      animation: scale-pulse 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes scale-pulse {
+      0% { transform: scale(0.9); box-shadow: 0 0 0 var(--accent); }
+      50% { transform: scale(1.03); box-shadow: 0 0 30px var(--accent); }
+      100% { transform: scale(1); box-shadow: 0 0 0 var(--accent); }
+    }
+
+    /* Stagger delays */
+    .stagger-1 { transition-delay: 0.05s; }
+    .stagger-2 { transition-delay: 0.1s; }
+    .stagger-3 { transition-delay: 0.15s; }
+    .stagger-4 { transition-delay: 0.2s; }
+    .stagger-5 { transition-delay: 0.25s; }
+    .stagger-6 { transition-delay: 0.3s; }
+    .stagger-7 { transition-delay: 0.35s; }
+    .stagger-8 { transition-delay: 0.4s; }
+
+    /* Header entrance */
+    header .badge { animation: slide-up-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    header h1 { animation: slide-up-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+    header .subtitle { animation: slide-up-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+
+    @keyframes slide-up-fade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Matrix rain background */
+    .matrix-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .matrix-bg canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <canvas class="matrix-bg" id="matrixCanvas"></canvas>
+  <header>
+    <div class="container">
+      <div class="badge">Essential Guide</div>
+      <h1>Cybersecurity Essentials</h1>
+      <p class="subtitle">The digital equivalent of locking your doors, setting an alarm, and keeping an eye on your property—except you're protecting computers, networks, and data from digital thieves.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="reveal-decode">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <span class="section-number">01</span>
+        <h2>What Cybersecurity Actually Does</h2>
+      </div>
+      <p class="intro reveal-stream">At its heart, cybersecurity comes down to three basic goals—often called the <strong>CIA Triad</strong> by professionals:</p>
+
+      <div class="section-image reveal-glitch stagger-4">
+        <img src="photos/Cyber.jpg" alt="Cybersecurity illustration" loading="lazy">
+      </div>
+
+      <div class="ciad-triads">
+        <article class="tria-card reveal-glitch stagger-1">
+          <div class="tria-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>Confidentiality</h3>
+          <p><strong>Keeping secrets safe</strong> — Making sure only the right people can see sensitive information, like your medical records, bank balance, or private messages.</p>
+        </article>
+        <article class="tria-card reveal-glitch stagger-2">
+          <div class="tria-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg>
+          </div>
+          <h3>Integrity</h3>
+          <p><strong>Protecting the truth</strong> — Ensuring hackers or accidental glitches don't secretly alter data, such as changing the amount on a wire transfer or tampering with official records.</p>
+        </article>
+        <article class="tria-card reveal-glitch stagger-3">
+          <div class="tria-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Availability</h3>
+          <p><strong>Keeping the lights on</strong> — Making sure websites, apps, and hospital systems stay up and running when people need them, rather than crashing under an attack.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="reveal-stream">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M17 8h-1.5a2 2 0 0 0 0 4H17"/></svg>
+        </div>
+        <span class="section-number">02</span>
+        <h2>What We're Up Against Today</h2>
+      </div>
+      <p class="intro reveal-terminal">Cybercrime isn't just lone hackers in hoodies anymore; it's a massive, automated industry. Attackers use AI to write convincing scam emails and scan for weak spots at lightning speed—with a single major breach costing businesses an average of nearly <strong>$5 million</strong>.</p>
+
+      <div class="section-image reveal-glitch stagger-5">
+        <img src="photos/cybersecurity.jpg" alt="Cyber threats illustration" loading="lazy">
+      </div>
+
+      <div class="threats-grid">
+        <article class="threat-card reveal-grid stagger-1">
+          <div class="threat-header">
+            <div class="threat-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M17 8h-1.5a2 2 0 0 0 0 4H17"/></svg>
+            </div>
+            <h3>Phishing & Scams</h3>
+          </div>
+          <p>Fake emails, texts, or messages designed to trick you into handing over your password or clicking a malicious link.</p>
+        </article>
+        <article class="threat-card reveal-grid stagger-2">
+          <div class="threat-header">
+            <div class="threat-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h12"/><path d="M12 12v4"/></svg>
+            </div>
+            <h3>Ransomware</h3>
+          </div>
+          <p>Malicious software that locks up a company's or individual's files and demands a steep payment to unlock them.</p>
+        </article>
+        <article class="threat-card reveal-grid stagger-3">
+          <div class="threat-header">
+            <div class="threat-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Stolen Passwords</h3>
+          </div>
+          <p>Criminals buying or stealing leaked login details to break into email, social media, or financial accounts.</p>
+        </article>
+        <article class="threat-card reveal-grid stagger-4">
+          <div class="threat-header">
+            <div class="threat-icon">
+              <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h3>Unsecured AI & Cloud Tools</h3>
+          </div>
+          <p>As businesses rush to adopt cloud apps and AI assistants, attackers look for misconfigured settings or unguarded logins to slip inside.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="reveal-grid">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <span class="section-number">03</span>
+        <h2>How Organizations Protect Themselves</h2>
+      </div>
+      <p class="intro reveal-decode">Modern companies no longer assume everything inside their network is safe. They rely on smart, layered strategies:</p>
+
+      <div class="section-image reveal-glitch stagger-4">
+        <img src="photos/cy.jpg" alt="Security strategies illustration" loading="lazy">
+      </div>
+
+      <div class="strategies">
+        <article class="strategy-item reveal-stream stagger-1">
+          <span class="strategy-number">01</span>
+          <div class="strategy-content">
+            <h3>Zero Trust — "Never Trust, Always Verify"</h3>
+            <p>Even if someone is already logged into a company network, the system constantly checks their identity and limits them strictly to the exact files they need to do their job.</p>
+          </div>
+        </article>
+        <article class="strategy-item reveal-stream stagger-2">
+          <span class="strategy-number">02</span>
+          <div class="strategy-content">
+            <h3>Layered Defenses</h3>
+            <p>Companies stack multiple protections—firewalls, antivirus software, encrypted cloud storage, and 24/7 security monitoring—so if a hacker gets past one barrier, another stops them.</p>
+          </div>
+        </article>
+        <article class="strategy-item reveal-stream stagger-3">
+          <span class="strategy-number">03</span>
+          <div class="strategy-content">
+            <h3>Rules & Accountability</h3>
+            <p>Laws like the Data Privacy Act in the Philippines require organizations to handle personal information responsibly, report breaches, and follow clear security standards.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="reveal-terminal">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h12"/><path d="M12 12v4"/></svg>
+        </div>
+        <span class="section-number">04</span>
+        <h2>Simple Habits That Protect You</h2>
+      </div>
+      <p class="intro reveal-terminal">You don't need to be a tech expert to stay safe online. A few everyday habits block the vast majority of attacks:</p>
+
+      <div class="habits-list">
+        <article class="habit-item reveal-grid stagger-1">
+          <span class="habit-number">1</span>
+          <div class="habit-content">
+            <h4>Use unique passwords</h4>
+            <p>Don't reuse the same password across different sites. A password manager can remember them all for you.</p>
+          </div>
+        </article>
+        <article class="habit-item reveal-grid stagger-2">
+          <span class="habit-number">2</span>
+          <div class="habit-content">
+            <h4>Turn on Multi-Factor Authentication (MFA)</h4>
+            <p>Adding a second step—like a code sent to an authenticator app or a fingerprint scan—stops hackers even if they guess your password.</p>
+          </div>
+        </article>
+        <article class="habit-item reveal-grid stagger-3">
+          <span class="habit-number">3</span>
+          <div class="habit-content">
+            <h4>Pause before clicking</h4>
+            <p>Be skeptical of urgent texts or emails asking you to verify an account, claim a prize, or pay an unexpected fee.</p>
+          </div>
+        </article>
+        <article class="habit-item reveal-grid stagger-4">
+          <span class="habit-number">4</span>
+          <div class="habit-content">
+            <h4>Install updates</h4>
+            <p>Those annoying phone and computer update prompts often contain critical fixes for security holes that hackers are actively exploiting.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="reveal-glitch">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <span class="section-number">05</span>
+        <h2>Careers in the Field</h2>
+      </div>
+      <p class="intro reveal-stream">Because almost every industry needs digital protection, cybersecurity offers plenty of career paths—and not all of them require heavy coding:</p>
+
+      <div class="careers-grid">
+        <article class="career-card reveal-grid stagger-1">
+          <div class="career-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
+          </div>
+          <span class="role-type">Blue Team</span>
+          <h3>Defenders</h3>
+          <p>Analysts who monitor networks, spot suspicious activity, and respond when an attack happens.</p>
+        </article>
+        <article class="career-card reveal-grid stagger-2">
+          <div class="career-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <span class="role-type">Red Team</span>
+          <h3>Ethical Hackers</h3>
+          <p>Specialists hired by companies to legally test their own systems and find weak spots before real criminals do.</p>
+        </article>
+        <article class="career-card reveal-grid stagger-3">
+          <div class="career-icon">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <span class="role-type">Architecture</span>
+          <h3>Builders & Architects</h3>
+          <p>Engineers who design secure cloud systems, apps, and login tools from the ground up.</p>
+        </article>
+        <article class="career-card reveal-grid stagger-4">
+          <div class="career-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <span class="role-type">Policy</span>
+          <h3>Policy & Risk Advisors</h3>
+          <p>Professionals who focus on privacy laws, employee training, and helping businesses plan for emergencies.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-section reveal-grid">
+      <h2>Stay Informed, Stay Secure</h2>
+      <p>Cybersecurity isn't a one-time setup—it's an ongoing practice. Start with the basics above, build from there, and you'll be far ahead of most targets.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="#" class="btn">Learn More</a>
+        <a href="#" class="btn btn-secondary">Get Started</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Built as an educational resource on cybersecurity fundamentals</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-decode, .reveal-terminal, .reveal-stream, .reveal-grid, .reveal-glitch, .reveal-scale, .reveal-slide-left, .reveal-slide-right').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Matrix rain background - optimized
+    (function() {
+      const canvas = document.getElementById('matrixCanvas');
+      const ctx = canvas.getContext('2d');
+      
+      const wavecolor = { r: 0, g: 255, b: 255 };
+      const font_size = 16; // Slightly smaller = more columns but faster frame rate
+      const chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレワヲン0123456789";
+      const characters = chars.split("");
+      let columns = 0;
+      let drops = [];
+      let lastFrame = 0;
+      const frameInterval = 50; // ~20fps - faster
+      
+      function resize() {
+        canvas.height = window.innerHeight;
+        canvas.width = window.innerWidth;
+        columns = Math.ceil(canvas.width / font_size);
+        drops = new Array(columns).fill(1);
+      }
+      
+      function draw(now) {
+        if (now - lastFrame < frameInterval) {
+          requestAnimationFrame(draw);
+          return;
+        }
+        lastFrame = now;
+        
+        ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.font = font_size + "px monospace";
+        ctx.fillStyle = "rgba(0, 255, 255, 0.6)";
+        
+        for (let i = 0; i < drops.length; i++) {
+          const text = characters[Math.floor(Math.random() * characters.length)];
+          const x = i * font_size;
+          const y = drops[i] * font_size;
+          
+          ctx.fillText(text, x, y);
+          
+          drops[i]++;
+          if (y > canvas.height && Math.random() > 0.985) {
+            drops[i] = 0;
+          }
+        }
+        
+        requestAnimationFrame(draw);
+      }
+      
+      resize();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>
