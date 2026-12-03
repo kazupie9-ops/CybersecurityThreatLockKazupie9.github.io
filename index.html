@@ -3,501 +3,466 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Understanding Cybersecurity: The Digital Shield Protecting Our Online Lives">
-  <title>Cybersecurity Essentials | Digital Protection Guide</title>
+  <meta name="description" content="Cybersecurity Essentials: An in-depth guide to protecting digital systems and data">
+  <title>Cybersecurity Essentials | In-Depth Report</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     :root {
-      --bg: #0a0f1a;
-      --bg-elevated: #111827;
-      --fg: #e8edf5;
-      --fg-muted: #8b97a9;
-      --accent: #00d4aa;
-      --accent-dim: #00d4aa22;
-      --card: #151e2e;
-      --border: #243044;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --radius: 12px;
-      --radius-sm: 8px;
-      --transition: 0.2s ease;
-      --shadow: 0 4px 24px rgba(0,0,0,0.3);
-      --shadow-lg: 0 12px 48px rgba(0,0,0,0.4);
+      --teal: #00d9c2;
+      --dark-teal: #006666;
+      --aqua: #40e0d0;
+      --light-aqua: #f0fdfa;
+      --black: #0a0a0a;
+      --dark-bg: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+      --card-bg: #0f1a1a;
+      --border: #00d9c2;
+      --text: #e0f7f5;
+      --text-muted: #8fd0cc;
+      --radius: 4px;
     }
-
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f8fafc;
-        --bg-elevated: #ffffff;
-        --fg: #1e293b;
-        --fg-muted: #64748b;
-        --accent: #059669;
-        --accent-dim: #0596691a;
-        --card: #ffffff;
-        --border: #e2e8f0;
-        --shadow: 0 4px 24px rgba(15,23,42,0.08);
-        --shadow-lg: 0 12px 48px rgba(15,23,42,0.12);
-      }
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: #0a0f1a;
-      color: var(--fg);
-      line-height: 1.7;
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+      color: var(--text);
+      line-height: 1.6;
       min-height: 100vh;
     }
 
-    @media (prefers-color-scheme: light) {
-      body {
-        background: #f8fafc;
-      }
-    }
-
     .container {
-      max-width: 880px;
+      max-width: 1024px;
       margin: 0 auto;
-      padding: 0 1.5rem;
+      padding: 0 20px;
     }
 
+    /* Header with image background */
     header {
-      padding: 6rem 0 5rem;
-      text-align: center;
       position: relative;
+      background: url('photos/cy.jpg') center/cover no-repeat;
+      padding: 80px 0;
+      text-align: center;
       overflow: hidden;
-      background: 
-        linear-gradient(180deg, rgba(10,15,26,0.85) 0%, rgba(10,15,26,0.6) 50%, rgba(10,15,26,0.9) 100%),
-        url('photos/cy.jpg') center/cover no-repeat;
-    }
-
-    @media (prefers-color-scheme: light) {
-      header {
-        background: 
-          linear-gradient(180deg, rgba(248,250,252,0.85) 0%, rgba(248,250,252,0.6) 50%, rgba(248,250,252,0.9) 100%),
-          url('photos/cy.jpg') center/cover no-repeat;
-      }
     }
 
     header::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at center, transparent 30%, rgba(10,15,26,0.4) 100%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    @media (prefers-color-scheme: light) {
-      header::before {
-        background: radial-gradient(ellipse at center, transparent 30%, rgba(248,250,252,0.4) 100%);
-      }
+      background: rgba(10, 10, 10, 0.65);
+      z-index: 1;
     }
 
     header .container {
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--accent-dim);
-      color: var(--accent);
-      padding: 0.5rem 1rem;
-      border-radius: 100px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      margin-bottom: 1.5rem;
-      border: 1px solid var(--accent);
-    }
-
-    .badge::before {
-      content: '';
-      width: 8px;
-      height: 8px;
-      background: var(--accent);
-      border-radius: 50%;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.1); }
-    }
-
-    h1 {
-      font-size: clamp(2.5rem, 5vw, 3.5rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 1rem;
-      color: var(--fg);
-      text-shadow: 0 2px 24px rgba(0,0,0,0.4);
+    .logo {
+      font-family: 'VT323', monospace;
+      font-size: 3rem;
+      color: #40e0d0;
+      text-decoration: none;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
     }
 
     .subtitle {
-      font-size: 1.25rem;
-      color: var(--fg-muted);
-      font-weight: 400;
-      max-width: 600px;
-      margin: 0 auto;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 1.1rem;
+      color: #ffffff;
+      margin-top: 12px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
     }
 
-    main {
-      padding: 2rem 0 4rem;
+    nav {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    section {
-      margin-bottom: 3rem;
+    nav a {
+      font-family: 'VT323', monospace;
+      font-size: 1.1rem;
+      color: #40e0d0;
+      text-decoration: none;
+      padding: 8px 16px;
+      background: var(--card-bg);
+      border: 2px solid var(--teal);
+      border-radius: 6px;
+      box-shadow: 3px 3px 0px var(--black);
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      background: #00d9c2;
+      border-color: #ffffff;
+      box-shadow: 4px 4px 0px var(--black);
+      transform: translate(-2px, -2px);
+    }
+
+    /* Content sections */
+    .content-section {
+      background: transparent;
+      padding: 40px 0;
+      border-bottom: 2px solid var(--teal);
     }
 
     .section-header {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+      background: var(--card-bg);
+      border: 2px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: 4px 4px 0px var(--black);
     }
 
     .section-icon {
       width: 40px;
       height: 40px;
-      background: var(--accent-dim);
-      border-radius: var(--radius-sm);
+      background: var(--teal);
+      border-radius: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--accent);
       flex-shrink: 0;
     }
 
     .section-icon svg {
-      width: 24px;
-      height: 24px;
-      stroke-width: 2;
-    }
-
-    .section-number {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--accent);
-      opacity: 0.3;
-    }
-
-    h2 {
-      font-size: 1.75rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .intro {
-      font-size: 1.1rem;
-      color: var(--fg-muted);
-      margin-bottom: 2rem;
-      padding: 1.5rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      border-left: 4px solid var(--accent);
+      width: 20px;
+      height: 20px;
+      fill: var(--black);
     }
 
     .section-image {
-      margin: 2rem 0;
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
+      margin: 32px 0;
+      text-align: center;
     }
 
     .section-image img {
-      display: block;
-      width: 100%;
+      max-width: 100%;
       height: auto;
-      max-height: 400px;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .section-image:hover img {
-      transform: scale(1.02);
-    }
-
-    .ciad-triads {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin: 2rem 0;
-    }
-
-    .tria-card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      border: 2px solid var(--teal);
       border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: var(--transition);
-      position: relative;
-      overflow: hidden;
+      box-shadow: 4px 4px 0px var(--black);
     }
 
-    .tria-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: var(--accent);
+    .section-number {
+      font-family: 'VT323', monospace;
+      font-size: 2rem;
+      color: var(--teal);
+      flex-shrink: 0;
     }
 
-    .tria-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--accent);
+    .section-content h2 {
+      font-family: 'VT323', monospace;
+      font-size: 1.75rem;
+      color: var(--aqua);
+      margin-bottom: 16px;
+      letter-spacing: 1px;
     }
 
-    .tria-icon {
-      width: 48px;
-      height: 48px;
-      background: var(--accent-dim);
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1rem;
-      color: var(--accent);
+    .section-content p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
     }
 
-    .tria-card h3 {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
+    .section-content img {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 4px;
+      border: 2px solid var(--teal);
+      display: block;
+      margin: 24px auto;
     }
 
-    .tria-card p {
-      color: var(--fg-muted);
+    .bullet-list {
+      margin: 16px 0 16px 24px;
+    }
+
+    .bullet-list li {
+      margin-bottom: 8px;
+      color: var(--text-muted);
       font-size: 0.95rem;
     }
 
+    .bullet-list strong {
+      color: var(--teal);
+    }
+
+    /* CIA Grid */
+    .cia-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .cia-card {
+      background: var(--card-bg);
+      border: 2px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 4px 4px 0px var(--black);
+    }
+
+    .cia-card h3 {
+      font-family: 'VT323', monospace;
+      font-size: 1.25rem;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .cia-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* Threats Grid */
     .threats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
     }
 
     .threat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--card-bg);
+      border: 2px solid var(--teal);
       border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: var(--transition);
-    }
-
-    .threat-card:hover {
-      border-color: var(--danger);
-      box-shadow: var(--shadow);
-    }
-
-    .threat-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .threat-icon {
-      width: 40px;
-      height: 40px;
-      background: rgba(239,68,68,0.15);
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--danger);
-      flex-shrink: 0;
+      padding: 20px;
+      box-shadow: 4px 4px 0px var(--black);
     }
 
     .threat-card h3 {
-      font-size: 1rem;
-      font-weight: 600;
+      font-family: 'VT323', monospace;
+      font-size: 1.1rem;
+      color: var(--teal);
+      margin-bottom: 8px;
     }
 
     .threat-card p {
-      color: var(--fg-muted);
-      font-size: 0.9rem;
-      line-height: 1.6;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
     }
 
-    .strategies {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
+    /* Domains table */
+    .domains-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+      background: var(--card-bg);
+      border: 2px solid var(--teal);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 4px 4px 0px var(--black);
+    }
+
+    .domains-table th,
+    .domains-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .domains-table th {
+      background: var(--teal);
+      color: var(--black);
+      font-family: 'VT323', monospace;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    .domains-table td {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .domains-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Strategies List */
+    .strategies-list {
+      margin-top: 24px;
     }
 
     .strategy-item {
-      display: flex;
-      gap: 1.25rem;
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--card-bg);
+      border: 2px solid var(--teal);
       border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: var(--transition);
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      box-shadow: 4px 4px 0px var(--black);
     }
 
-    .strategy-item:hover {
-      border-color: var(--accent);
-      box-shadow: var(--shadow);
-    }
-
-    .strategy-number {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 2rem;
-      font-weight: 600;
-      color: var(--accent);
-      opacity: 0.2;
-      line-height: 1;
-      flex-shrink: 0;
-      margin-top: 0.25rem;
-    }
-
-    .strategy-content h3 {
+    .strategy-item h3 {
+      font-family: 'VT323', monospace;
       font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
+      color: var(--teal);
+      margin-bottom: 8px;
     }
 
-    .strategy-content p {
-      color: var(--fg-muted);
+    .strategy-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
     }
 
+    /* Habits List */
     .habits-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
+      margin-top: 24px;
     }
 
     .habit-item {
       display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-      background: var(--card);
-      border: 1px solid var(--border);
+      gap: 16px;
+      background: var(--card-bg);
+      border: 2px solid var(--teal);
       border-radius: var(--radius);
-      padding: 1.25rem;
-      transition: var(--transition);
-    }
-
-    .habit-item:hover {
-      border-color: var(--accent);
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      box-shadow: 4px 4px 0px var(--black);
+      align-items: flex-start;
     }
 
     .habit-number {
-      width: 32px;
-      height: 32px;
-      background: var(--accent);
-      color: var(--bg);
-      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      background: var(--teal);
+      color: var(--black);
+      border-radius: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 0.875rem;
+      font-family: 'VT323', monospace;
+      font-size: 1rem;
       flex-shrink: 0;
-      margin-top: 0.125rem;
     }
 
     .habit-content h4 {
+      font-family: 'VT323', monospace;
       font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 0.25rem;
+      color: var(--teal);
+      margin-bottom: 4px;
     }
 
     .habit-content p {
-      color: var(--fg-muted);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
     }
 
+    /* Future trends grid */
+    .future-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .future-card {
+      background: var(--card-bg);
+      border: 2px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 4px 4px 0px var(--black);
+    }
+
+    .future-card h3 {
+      font-family: 'VT323', monospace;
+      font-size: 1.1rem;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .future-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* Careers Grid */
     .careers-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
+      gap: 16px;
+      margin-top: 24px;
     }
 
     .career-card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--card-bg);
+      border: 2px solid var(--teal);
       border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: var(--transition);
+      padding: 20px;
+      box-shadow: 4px 4px 0px var(--black);
       text-align: center;
     }
 
-    .career-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--accent);
-    }
-
-    .career-icon {
-      width: 56px;
-      height: 56px;
-      background: var(--accent-dim);
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1rem;
-      color: var(--accent);
+    .career-tag {
+      display: inline-block;
+      font-family: 'VT323', monospace;
+      font-size: 0.75rem;
+      color: #ffffff;
+      background: var(--dark-teal);
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
     }
 
     .career-card h3 {
+      font-family: 'VT323', monospace;
       font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-
-    .career-card .role-type {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-dim);
-      padding: 0.25rem 0.75rem;
-      border-radius: 100px;
-      margin-bottom: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      color: var(--teal);
+      margin-bottom: 8px;
     }
 
     .career-card p {
-      color: var(--fg-muted);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
     }
 
+    /* CTA Section */
     .cta-section {
+      background: var(--dark-bg);
+      padding: 40px 0;
       text-align: center;
-      padding: 3rem 1.5rem;
-      background: linear-gradient(135deg, var(--card) 0%, var(--bg-elevated) 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-top: 2rem;
+      border-top: 2px solid var(--aqua);
     }
 
     .cta-section h2 {
-      margin-bottom: 1rem;
+      font-family: 'VT323', monospace;
+      font-size: 1.75rem;
+      color: #40e0d0;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
     }
 
     .cta-section p {
-      color: var(--fg-muted);
-      margin-bottom: 1.5rem;
-      max-width: 500px;
+      color: #e0e0e0;
+      font-size: 1rem;
+      margin-bottom: 24px;
+      max-width: 600px;
       margin-left: auto;
       margin-right: auto;
     }
@@ -505,685 +470,460 @@
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.875rem 1.75rem;
-      background: var(--accent);
-      color: var(--bg);
-      font-weight: 600;
-      border-radius: var(--radius-sm);
+      gap: 8px;
+      padding: 14px 28px;
+      background: #00d9c2;
+      color: var(--black);
+      font-family: 'VT323', monospace;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: 3px solid var(--black);
+      border-radius: 6px;
       text-decoration: none;
-      transition: var(--transition);
-      border: none;
       cursor: pointer;
-      font-size: 0.95rem;
+      box-shadow: 6px 6px 0px var(--black);
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 1px;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+
+    .btn:hover::before {
+      transform: translateX(100%);
     }
 
     .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0,212,170,0.3);
+      background: #00ffea;
+      box-shadow: 8px 8px 0px var(--black), 0 0 20px var(--aqua);
+      transform: translate(-3px, -3px);
+    }
+
+    .btn:active {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--black);
     }
 
     .btn-secondary {
+      margin-left: 12px;
       background: transparent;
-      color: var(--fg);
-      border: 1px solid var(--border);
+      color: #00d9c2;
+      border: 3px solid #00d9c2;
+      border-radius: 6px;
+      box-shadow: 6px 6px 0px #00d9c2;
+      font-family: 'VT323', monospace;
+      font-size: 1.1rem;
+      font-weight: bold;
+      letter-spacing: 1px;
     }
 
     .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      box-shadow: none;
+      background: #00d9c2;
+      color: var(--black);
+      box-shadow: 8px 8px 0px #00d9c2, 0 0 25px #00d9c2;
+      transform: translate(-3px, -3px);
+    }
+
+    .btn-secondary:active {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #00d9c2;
     }
 
     footer {
-      padding: 2rem 0;
+      background: var(--black);
+      border-top: 2px solid var(--teal);
+      padding: 24px 0;
       text-align: center;
-      color: var(--fg-muted);
+    }
+
+    footer p {
+      color: #a0a0a0;
       font-size: 0.875rem;
-      border-top: 1px solid var(--border);
-      margin-top: 2rem;
+      margin-bottom: 0;
+      font-family: 'Open Sans', sans-serif;
     }
 
-    svg {
-      width: 24px;
-      height: 24px;
-      stroke-width: 2;
-      stroke: currentColor;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .tria-icon svg, .career-icon svg {
-      width: 28px;
-      height: 28px;
-    }
-
-    .threat-icon svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    @media (max-width: 640px) {
-      header { padding: 3rem 0 2rem; }
-      .ciad-triads { grid-template-columns: 1fr; }
-      .strategy-item { flex-direction: column; gap: 0.75rem; }
-      .strategy-number { display: none; }
-      .habit-item { flex-direction: column; gap: 0.75rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 16px;
       }
-    }
 
-    /* Scroll reveal animations */
-    .reveal {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Techy reveal: Decode/glitch effect */
-    .reveal-decode {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .reveal-decode::before {
-      content: '';
-      position: absolute;
-      inset: -2px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      opacity: 0;
-      animation: scanline-decode 1.2s ease-out forwards;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .reveal-decode.visible {
-      opacity: 1;
-      transform: translateY(0);
-      animation: decode-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .reveal-decode.visible::before {
-      animation: scanline-decode 1.2s ease-out forwards;
-    }
-
-    @keyframes decode-in {
-      0% { 
-        clip-path: inset(0 100% 0 0);
-        filter: blur(4px);
+      header {
+        padding: 60px 0;
       }
-      30% {
-        filter: blur(2px);
+
+      .logo {
+        font-size: 2.25rem;
       }
-      60% {
-        clip-path: inset(0 40% 0 0);
-        filter: blur(1px);
+
+      nav a {
+        font-size: 1rem;
+        margin: 0 12px;
       }
-      100% { 
-        clip-path: inset(0 0 0 0);
-        filter: blur(0);
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
       }
-    }
 
-    @keyframes scanline-decode {
-      0% { top: -2px; opacity: 0; transform: translateX(-100%); }
-      20% { opacity: 1; transform: translateX(0); }
-      80% { opacity: 1; transform: translateX(100%); }
-      100% { top: 100%; opacity: 0; transform: translateX(200%); }
-    }
-
-    /* Techy reveal: Terminal typewriter */
-    .reveal-terminal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-      overflow: hidden;
-    }
-
-    .reveal-terminal.visible {
-      opacity: 1;
-      transform: translateY(0);
-      animation: terminal-reveal 1s steps(20, end) forwards;
-    }
-
-    @keyframes terminal-reveal {
-      0% { width: 0; border-right: 2px solid var(--accent); }
-      100% { width: 100%; border-right: 2px solid transparent; }
-    }
-
-    /* Techy reveal: Data stream */
-    .reveal-stream {
-      opacity: 0;
-      transform: translateX(-50px) skewX(-5deg);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal-stream.visible {
-      opacity: 1;
-      transform: translateX(0) skewX(0);
-      animation: stream-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes stream-in {
-      0% { 
-        clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%);
-        filter: hue-rotate(180deg);
+      .section-number {
+        font-size: 1.5rem;
       }
-      50% {
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
-        filter: hue-rotate(90deg);
+
+      .cia-grid,
+      .threats-grid,
+      .careers-grid,
+      .future-grid {
+        grid-template-columns: 1fr;
       }
-      100% { 
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
-        filter: hue-rotate(0deg);
-      }
-    }
-
-    /* Techy reveal: Grid assemble */
-    .reveal-grid {
-      opacity: 0;
-      transform: scale(0.85);
-      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal-grid.visible {
-      opacity: 1;
-      transform: scale(1);
-      animation: grid-assemble 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes grid-assemble {
-      0% { 
-        transform: scale(0.85);
-        filter: drop-shadow(0 0 0 var(--accent));
-      }
-      40% {
-        transform: scale(1.02);
-        filter: drop-shadow(0 0 20px var(--accent));
-      }
-      100% { 
-        transform: scale(1);
-        filter: drop-shadow(0 0 0 var(--accent));
-      }
-    }
-
-    /* Techy reveal: Glitch blocks */
-    .reveal-glitch {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-    }
-
-    .reveal-glitch::before,
-    .reveal-glitch::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--bg);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .reveal-glitch.visible {
-      opacity: 1;
-      transform: translateY(0);
-      animation: glitch-blocks 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .reveal-glitch.visible::before {
-      animation: glitch-block-1 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .reveal-glitch.visible::after {
-      animation: glitch-block-2 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes glitch-blocks {
-      0% { clip-path: inset(0 0 0 0); }
-      15% { clip-path: inset(10% 0 85% 0); transform: translateX(-4px); }
-      30% { clip-path: inset(40% 0 55% 0); transform: translateX(4px); }
-      45% { clip-path: inset(70% 0 25% 0); transform: translateX(-2px); }
-      60% { clip-path: inset(20% 0 75% 0); transform: translateX(2px); }
-      75% { clip-path: inset(50% 0 45% 0); transform: translateX(-1px); }
-      100% { clip-path: inset(0 0 0 0); transform: translateX(0); }
-    }
-
-    @keyframes glitch-block-1 {
-      0% { opacity: 0; clip-path: inset(0 0 100% 0); }
-      20% { opacity: 0.3; clip-path: inset(0 0 60% 0); }
-      40% { opacity: 0.1; clip-path: inset(20% 0 40% 0); }
-      100% { opacity: 0; clip-path: inset(0 0 0 0); }
-    }
-
-    @keyframes glitch-block-2 {
-      0% { opacity: 0; clip-path: inset(100% 0 0 0); }
-      20% { opacity: 0.3; clip-path: inset(40% 0 0 0); }
-      40% { opacity: 0.1; clip-path: inset(60% 0 0 0); }
-      100% { opacity: 0; clip-path: inset(0 0 0 0); }
-    }
-
-    /* Techy reveal: Slide with scanline */
-    .reveal-slide-left {
-      opacity: 0;
-      transform: translateX(-60px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal-slide-left.visible {
-      opacity: 1;
-      transform: translateX(0);
-      animation: slide-scan-left 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes slide-scan-left {
-      0% { clip-path: inset(0 100% 0 0); }
-      50% { clip-path: inset(0 50% 0 0); }
-      100% { clip-path: inset(0 0 0 0); }
-    }
-
-    .reveal-slide-right {
-      opacity: 0;
-      transform: translateX(60px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal-slide-right.visible {
-      opacity: 1;
-      transform: translateX(0);
-      animation: slide-scan-right 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes slide-scan-right {
-      0% { clip-path: inset(0 0 0 100%); }
-      50% { clip-path: inset(0 0 0 50%); }
-      100% { clip-path: inset(0 0 0 0); }
-    }
-
-    /* Techy reveal: Scale with pulse */
-    .reveal-scale {
-      opacity: 0;
-      transform: scale(0.9);
-      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal-scale.visible {
-      opacity: 1;
-      transform: scale(1);
-      animation: scale-pulse 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes scale-pulse {
-      0% { transform: scale(0.9); box-shadow: 0 0 0 var(--accent); }
-      50% { transform: scale(1.03); box-shadow: 0 0 30px var(--accent); }
-      100% { transform: scale(1); box-shadow: 0 0 0 var(--accent); }
-    }
-
-    /* Stagger delays */
-    .stagger-1 { transition-delay: 0.05s; }
-    .stagger-2 { transition-delay: 0.1s; }
-    .stagger-3 { transition-delay: 0.15s; }
-    .stagger-4 { transition-delay: 0.2s; }
-    .stagger-5 { transition-delay: 0.25s; }
-    .stagger-6 { transition-delay: 0.3s; }
-    .stagger-7 { transition-delay: 0.35s; }
-    .stagger-8 { transition-delay: 0.4s; }
-
-    /* Header entrance */
-    header .badge { animation: slide-up-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    header h1 { animation: slide-up-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
-    header .subtitle { animation: slide-up-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
-
-    @keyframes slide-up-fade {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Matrix rain background */
-    .matrix-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    .matrix-bg canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
     }
   </style>
 </head>
 <body>
-  <canvas class="matrix-bg" id="matrixCanvas"></canvas>
   <header>
     <div class="container">
-      <div class="badge">Essential Guide</div>
-      <h1>Cybersecurity Essentials</h1>
-      <p class="subtitle">The digital equivalent of locking your doors, setting an alarm, and keeping an eye on your property—except you're protecting computers, networks, and data from digital thieves.</p>
+      <a href="#" class="logo">CYBERSECURITY ESSENTIALS</a>
+      <div class="subtitle">An in-depth report on protecting digital systems and data from malicious attacks</div>
+      <nav>
+        <a href="#why">Why It Matters</a>
+        <a href="#cia">CIA Triad</a>
+        <a href="#threats">Threat Landscape</a>
+        <a href="#defense">Defense Strategy</a>
+        <a href="#domains">Industry Domains</a>
+        <a href="#habits">Security Hygiene</a>
+        <a href="#future">Future Trends</a>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="reveal-decode">
+  <section class="content-section" id="why">
+    <div class="container">
       <div class="section-header">
         <div class="section-icon">
           <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
         </div>
-        <span class="section-number">01</span>
-        <h2>What Cybersecurity Actually Does</h2>
-      </div>
-      <p class="intro reveal-stream">At its heart, cybersecurity comes down to three basic goals—often called the <strong>CIA Triad</strong> by professionals:</p>
-
-      <div class="section-image reveal-glitch stagger-4">
-        <img src="photos/Cyber.jpg" alt="Cybersecurity illustration" loading="lazy">
-      </div>
-
-      <div class="ciad-triads">
-        <article class="tria-card reveal-glitch stagger-1">
-          <div class="tria-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-          </div>
-          <h3>Confidentiality</h3>
-          <p><strong>Keeping secrets safe</strong> — Making sure only the right people can see sensitive information, like your medical records, bank balance, or private messages.</p>
-        </article>
-        <article class="tria-card reveal-glitch stagger-2">
-          <div class="tria-icon">
-            <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg>
-          </div>
-          <h3>Integrity</h3>
-          <p><strong>Protecting the truth</strong> — Ensuring hackers or accidental glitches don't secretly alter data, such as changing the amount on a wire transfer or tampering with official records.</p>
-        </article>
-        <article class="tria-card reveal-glitch stagger-3">
-          <div class="tria-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          </div>
-          <h3>Availability</h3>
-          <p><strong>Keeping the lights on</strong> — Making sure websites, apps, and hospital systems stay up and running when people need them, rather than crashing under an attack.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="reveal-stream">
-      <div class="section-header">
-        <div class="section-icon">
-          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M17 8h-1.5a2 2 0 0 0 0 4H17"/></svg>
+        <div class="section-content">
+          <span class="section-number">01</span>
+          <h2>Why Cybersecurity Matters</h2>
+          <p>Modern society relies heavily on interconnected digital infrastructure. Every banking transaction, medical record, power grid operation, and personal communication travels over networks. When these systems fail or are compromised, the consequences extend far beyond the screen:</p>
         </div>
-        <span class="section-number">02</span>
-        <h2>What We're Up Against Today</h2>
-      </div>
-      <p class="intro reveal-terminal">Cybercrime isn't just lone hackers in hoodies anymore; it's a massive, automated industry. Attackers use AI to write convincing scam emails and scan for weak spots at lightning speed—with a single major breach costing businesses an average of nearly <strong>$5 million</strong>.</p>
-
-      <div class="section-image reveal-glitch stagger-5">
-        <img src="photos/cybersecurity.jpg" alt="Cyber threats illustration" loading="lazy">
       </div>
 
-      <div class="threats-grid">
-        <article class="threat-card reveal-grid stagger-1">
-          <div class="threat-header">
-            <div class="threat-icon">
-              <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M17 8h-1.5a2 2 0 0 0 0 4H17"/></svg>
-            </div>
-            <h3>Phishing & Scams</h3>
-          </div>
-          <p>Fake emails, texts, or messages designed to trick you into handing over your password or clicking a malicious link.</p>
-        </article>
-        <article class="threat-card reveal-grid stagger-2">
-          <div class="threat-header">
-            <div class="threat-icon">
-              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h12"/><path d="M12 12v4"/></svg>
-            </div>
-            <h3>Ransomware</h3>
-          </div>
-          <p>Malicious software that locks up a company's or individual's files and demands a steep payment to unlock them.</p>
-        </article>
-        <article class="threat-card reveal-grid stagger-3">
-          <div class="threat-header">
-            <div class="threat-icon">
-              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            </div>
-            <h3>Stolen Passwords</h3>
-          </div>
-          <p>Criminals buying or stealing leaked login details to break into email, social media, or financial accounts.</p>
-        </article>
-        <article class="threat-card reveal-grid stagger-4">
-          <div class="threat-header">
-            <div class="threat-icon">
-              <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-            </div>
-            <h3>Unsecured AI & Cloud Tools</h3>
-          </div>
-          <p>As businesses rush to adopt cloud apps and AI assistants, attackers look for misconfigured settings or unguarded logins to slip inside.</p>
-        </article>
-      </div>
-    </section>
+      <ul class="bullet-list">
+        <li><strong>Financial Impact:</strong> Cybercrime costs the global economy trillions of dollars annually through direct theft, ransom payments, legal fees, and lost productivity during system outages.</li>
+        <li><strong>Data Privacy &amp; Identity Theft:</strong> Personally Identifiable Information (PII)—such as Social Security numbers, passwords, biometric data, and financial records—is stolen and sold on underground markets, leading to long-term financial ruin for individuals.</li>
+        <li><strong>Operational Continuity:</strong> A single successful attack can paralyze a business, hospital, or government agency for weeks, destroying customer trust and forcing smaller organizations into bankruptcy.</li>
+        <li><strong>National &amp; Physical Security:</strong> Modern warfare and espionage increasingly target critical infrastructure, including water treatment facilities, electrical grids, transportation networks, and defense contractors.</li>
+      </ul>
+    </div>
+  </section>
 
-    <section class="reveal-grid">
+  <section class="content-section" id="cia">
+    <div class="container">
       <div class="section-header">
         <div class="section-icon">
           <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/></svg>
         </div>
-        <span class="section-number">03</span>
-        <h2>How Organizations Protect Themselves</h2>
-      </div>
-      <p class="intro reveal-decode">Modern companies no longer assume everything inside their network is safe. They rely on smart, layered strategies:</p>
-
-      <div class="section-image reveal-glitch stagger-4">
-        <img src="photos/cy.jpg" alt="Security strategies illustration" loading="lazy">
+        <div class="section-content">
+          <span class="section-number">02</span>
+          <h2>Core Principles: The CIA Triad &amp; Beyond</h2>
+          <p>Every cybersecurity framework, policy, and tool is built around three foundational pillars known as the CIA Triad:</p>
+        </div>
       </div>
 
-      <div class="strategies">
-        <article class="strategy-item reveal-stream stagger-1">
-          <span class="strategy-number">01</span>
-          <div class="strategy-content">
-            <h3>Zero Trust — "Never Trust, Always Verify"</h3>
-            <p>Even if someone is already logged into a company network, the system constantly checks their identity and limits them strictly to the exact files they need to do their job.</p>
-          </div>
+      <div class="section-image">
+        <img src="photos/lock.jpg" alt="Confidentiality lock icon" loading="lazy">
+      </div>
+
+      <div class="cia-grid">
+        <article class="cia-card">
+          <h3>Confidentiality</h3>
+          <p>Ensuring sensitive information is accessed only by authorized individuals. Tools: Encryption, access controls, passwords.</p>
         </article>
-        <article class="strategy-item reveal-stream stagger-2">
-          <span class="strategy-number">02</span>
-          <div class="strategy-content">
-            <h3>Layered Defenses</h3>
-            <p>Companies stack multiple protections—firewalls, antivirus software, encrypted cloud storage, and 24/7 security monitoring—so if a hacker gets past one barrier, another stops them.</p>
-          </div>
+        <article class="cia-card">
+          <h3>Integrity</h3>
+          <p>Guaranteeing data remains accurate, complete, and unaltered during storage or transmission unless modified by an authorized party. Tools: Cryptographic hashing, digital signatures, file permissions.</p>
         </article>
-        <article class="strategy-item reveal-stream stagger-3">
-          <span class="strategy-number">03</span>
-          <div class="strategy-content">
-            <h3>Rules & Accountability</h3>
-            <p>Laws like the Data Privacy Act in the Philippines require organizations to handle personal information responsibly, report breaches, and follow clear security standards.</p>
-          </div>
+        <article class="cia-card">
+          <h3>Availability</h3>
+          <p>Ensuring systems, networks, and data are reliably accessible to authorized users whenever needed. Tools: Redundant servers, backups, DDoS mitigation.</p>
         </article>
       </div>
-    </section>
 
-    <section class="reveal-terminal">
+      <p style="margin-top:24px; font-size:0.875rem; color:var(--text-muted);"><strong>Note:</strong> Modern frameworks often expand this to include Non-Repudiation, which proves that a specific user performed an action so they cannot deny it later.</p>
+    </div>
+  </section>
+
+  <section class="content-section" id="threats">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M17 8h-1.5a2 2 0 0 0 0 4H17"/></svg>
+        </div>
+        <div class="section-content">
+          <span class="section-number">03</span>
+          <h2>The Threat Landscape: Who and What</h2>
+          <p>Cyber threats come from different threat actors with varying motives:</p>
+        </div>
+      </div>
+
+      <ul class="bullet-list">
+        <li><strong>Cybercriminals:</strong> Motivated by financial gain (e.g., ransomware gangs, credit card thieves).</li>
+        <li><strong>Nation-State Actors:</strong> Government-sponsored hackers conducting espionage, sabotage, or political interference.</li>
+        <li><strong>Hacktivists:</strong> Individuals or groups attacking targets to promote a political, social, or ideological agenda.</li>
+        <li><strong>Insider Threats:</strong> Current or former employees, contractors, or partners who misuse their legitimate access—either maliciously or accidentally.</li>
+      </ul>
+
+      <h3 style="font-family:'VT323', monospace; font-size:1.25rem; color:var(--teal); margin:24px 0 12px 0; letter-spacing:1px;">Common Attack Vectors</h3>
+      <ul class="bullet-list">
+        <li><strong>Social Engineering &amp; Phishing:</strong> Manipulating human psychology rather than hacking code. Deceptive emails, texts (smishing), or voice calls (vishing) pretending to be trusted entities.</li>
+        <li><strong>Malware:</strong> Ransomware, Trojans, Spyware &amp; Keyloggers, and Worms that self-replicate across networks.</li>
+        <li><strong>Denial-of-Service (DoS / DDoS):</strong> Overwhelming a website or network with massive floods of fake traffic from compromised devices (a botnet).</li>
+        <li><strong>Man-in-the-Middle (MitM):</strong> Secretly intercepting communications between two parties, commonly on unsecured public Wi-Fi.</li>
+        <li><strong>SQL Injection &amp; XSS:</strong> Exploiting poorly written website code to inject malicious commands or hijack user sessions.</li>
+        <li><strong>Zero-Day Exploits:</strong> Attacks targeting previously unknown software vulnerabilities before a patch is released.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="content-section" id="defense">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div class="section-content">
+          <span class="section-number">04</span>
+          <h2>How Defense Works: Strategy &amp; Technology</h2>
+          <p>Effective security does not rely on a single tool; it uses Defense in Depth—layering multiple security controls so that if one fails, another stops the attack.</p>
+        </div>
+      </div>
+
+      <div class="section-image">
+        <img src="photos/shield.jpg" alt="Defense and protection shield" loading="lazy">
+      </div>
+
+      <h3 style="font-family:'VT323', monospace; font-size:1.25rem; color:var(--teal); margin:20px 0 12px 0; letter-spacing:1px;">Technical Controls</h3>
+      <ul class="bullet-list">
+        <li><strong>Encryption:</strong> Converting readable data (plaintext) into scrambled, unreadable data (ciphertext) using mathematical algorithms.</li>
+        <li><strong>Authentication &amp; Access Control:</strong> Multi-Factor Authentication (MFA) and the Principle of Least Privilege (PoLP)—giving users only the bare minimum access necessary.</li>
+        <li><strong>Firewalls &amp; Network Segmentation:</strong> Firewalls filter traffic based on security rules; segmentation divides networks into isolated zones to limit lateral movement.</li>
+        <li><strong>Endpoint Detection and Response (EDR):</strong> Monitoring software that detects suspicious behavior in real time on laptops, phones, and servers.</li>
+        <li><strong>Patch Management:</strong> Regularly updating systems and software to fix known security flaws before attackers exploit them.</li>
+      </ul>
+
+      <h3 style="font-family:'VT323', monospace; font-size:1.25rem; color:var(--teal); margin:24px 0 12px 0; letter-spacing:1px;">Architectural &amp; Operational Models</h3>
+      <div class="strategies-list">
+        <article class="strategy-item">
+          <h3>Zero Trust Architecture</h3>
+          <p>A security model built on "never trust, always verify." Strict identity verification for every person and device, regardless of location.</p>
+        </article>
+        <article class="strategy-item">
+          <h3>Incident Response Lifecycle</h3>
+          <p>A structured plan for handling breaches: Preparation, Detection &amp; Analysis, Containment, Eradication &amp; Recovery, and Post-Incident Activity.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="domains">
+    <div class="container">
       <div class="section-header">
         <div class="section-icon">
           <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h12"/><path d="M12 12v4"/></svg>
         </div>
-        <span class="section-number">04</span>
-        <h2>Simple Habits That Protect You</h2>
+        <div class="section-content">
+          <span class="section-number">05</span>
+          <h2>Major Domains of the Cybersecurity Industry</h2>
+          <p>Cybersecurity is a massive field divided into specialized branches:</p>
+        </div>
       </div>
-      <p class="intro reveal-terminal">You don't need to be a tech expert to stay safe online. A few everyday habits block the vast majority of attacks:</p>
 
-      <div class="habits-list">
-        <article class="habit-item reveal-grid stagger-1">
-          <span class="habit-number">1</span>
-          <div class="habit-content">
-            <h4>Use unique passwords</h4>
-            <p>Don't reuse the same password across different sites. A password manager can remember them all for you.</p>
-          </div>
-        </article>
-        <article class="habit-item reveal-grid stagger-2">
-          <span class="habit-number">2</span>
-          <div class="habit-content">
-            <h4>Turn on Multi-Factor Authentication (MFA)</h4>
-            <p>Adding a second step—like a code sent to an authenticator app or a fingerprint scan—stops hackers even if they guess your password.</p>
-          </div>
-        </article>
-        <article class="habit-item reveal-grid stagger-3">
-          <span class="habit-number">3</span>
-          <div class="habit-content">
-            <h4>Pause before clicking</h4>
-            <p>Be skeptical of urgent texts or emails asking you to verify an account, claim a prize, or pay an unexpected fee.</p>
-          </div>
-        </article>
-        <article class="habit-item reveal-grid stagger-4">
-          <span class="habit-number">4</span>
-          <div class="habit-content">
-            <h4>Install updates</h4>
-            <p>Those annoying phone and computer update prompts often contain critical fixes for security holes that hackers are actively exploiting.</p>
-          </div>
-        </article>
-      </div>
-    </section>
+      <table class="domains-table">
+        <thead>
+          <tr>
+            <th>Domain</th>
+            <th>Focus Area</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Network Security</strong></td>
+            <td>Securing routers, switches, firewalls, VPNs, and wireless networks from unauthorized access.</td>
+          </tr>
+          <tr>
+            <td><strong>Application Security (AppSec)</strong></td>
+            <td>Integrating security testing into the software development lifecycle (DevSecOps) to eliminate code bugs.</td>
+          </tr>
+          <tr>
+            <td><strong>Cloud Security</strong></td>
+            <td>Configuring and protecting data, identities, and workloads hosted on cloud providers (AWS, Azure, Google Cloud).</td>
+          </tr>
+          <tr>
+            <td><strong>Offensive Security (Red Teaming)</strong></td>
+            <td>Ethical hacking, penetration testing, and vulnerability assessments—simulating real attacks to find weaknesses first.</td>
+          </tr>
+          <tr>
+            <td><strong>Defensive Security (Blue Teaming)</strong></td>
+            <td>Monitoring Security Operations Centers (SOCs), analyzing logs, hunting threats, and responding to incidents.</td>
+          </tr>
+          <tr>
+            <td><strong>Digital Forensics &amp; Incident Response (DFIR)</strong></td>
+            <td>Investigating breaches to preserve legal evidence, trace attacker steps, and restore systems.</td>
+          </tr>
+          <tr>
+            <td><strong>Governance, Risk, and Compliance (GRC)</strong></td>
+            <td>Writing security policies, auditing risk, and ensuring compliance with laws like GDPR, HIPAA, and PCI-DSS.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-    <section class="reveal-glitch">
+  <section class="content-section" id="habits">
+    <div class="container">
       <div class="section-header">
         <div class="section-icon">
           <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
         </div>
-        <span class="section-number">05</span>
-        <h2>Careers in the Field</h2>
+        <div class="section-content">
+          <span class="section-number">06</span>
+          <h2>Essential Security Hygiene for Individuals</h2>
+          <p>Because human error is a primary factor in most breaches, basic daily habits provide the strongest defense:</p>
+        </div>
       </div>
-      <p class="intro reveal-stream">Because almost every industry needs digital protection, cybersecurity offers plenty of career paths—and not all of them require heavy coding:</p>
+
+      <div class="habits-list">
+        <article class="habit-item">
+          <div class="habit-number">1</div>
+          <div class="habit-content">
+            <h4>Use a Password Manager</h4>
+            <p>Generate and store long, complex, unique passwords for every account.</p>
+          </div>
+        </article>
+        <article class="habit-item">
+          <div class="habit-number">2</div>
+          <div class="habit-content">
+            <h4>Enable MFA Everywhere</h4>
+            <p>Prioritize app-based authenticators or hardware security keys over SMS text codes.</p>
+          </div>
+        </article>
+        <article class="habit-item">
+          <div class="habit-number">3</div>
+          <div class="habit-content">
+            <h4>Keep Software Updated</h4>
+            <p>Turn on automatic updates for phones, computers, browsers, and routers.</p>
+          </div>
+        </article>
+        <article class="habit-item">
+          <div class="habit-number">4</div>
+          <div class="habit-content">
+            <h4>Verify Before Clicking</h4>
+            <p>Treat unexpected links and urgent payment requests with skepticism.</p>
+          </div>
+        </article>
+        <article class="habit-item">
+          <div class="habit-number">5</div>
+          <div class="habit-content">
+            <h4>Maintain Offline Backups</h4>
+            <p>Follow the 3-2-1 Backup Rule: 3 copies, 2 media types, 1 copy offsite or offline.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="careers">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="section-content">
+          <span class="section-number">07</span>
+          <h2>Careers in the Field</h2>
+          <p>Cybersecurity offers plenty of career paths—not all require heavy coding:</p>
+        </div>
+      </div>
 
       <div class="careers-grid">
-        <article class="career-card reveal-grid stagger-1">
-          <div class="career-icon">
-            <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
-          </div>
-          <span class="role-type">Blue Team</span>
+        <article class="career-card">
+          <span class="career-tag">Blue Team</span>
           <h3>Defenders</h3>
-          <p>Analysts who monitor networks, spot suspicious activity, and respond when an attack happens.</p>
+          <p>Analysts who monitor networks and respond to attacks.</p>
         </article>
-        <article class="career-card reveal-grid stagger-2">
-          <div class="career-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-          </div>
-          <span class="role-type">Red Team</span>
+        <article class="career-card">
+          <span class="career-tag">Red Team</span>
           <h3>Ethical Hackers</h3>
-          <p>Specialists hired by companies to legally test their own systems and find weak spots before real criminals do.</p>
+          <p>Specialists who legally test systems to find weak spots.</p>
         </article>
-        <article class="career-card reveal-grid stagger-3">
-          <div class="career-icon">
-            <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          </div>
-          <span class="role-type">Architecture</span>
-          <h3>Builders & Architects</h3>
-          <p>Engineers who design secure cloud systems, apps, and login tools from the ground up.</p>
+        <article class="career-card">
+          <span class="career-tag">Architecture</span>
+          <h3>Builders</h3>
+          <p>Engineers who design secure cloud systems and apps.</p>
         </article>
-        <article class="career-card reveal-grid stagger-4">
-          <div class="career-icon">
-            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          </div>
-          <span class="role-type">Policy</span>
-          <h3>Policy & Risk Advisors</h3>
-          <p>Professionals who focus on privacy laws, employee training, and helping businesses plan for emergencies.</p>
+        <article class="career-card">
+          <span class="career-tag">Policy</span>
+          <h3>Risk Advisors</h3>
+          <p>Professionals focused on privacy laws and emergency planning.</p>
         </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="cta-section reveal-grid">
+  <section class="content-section" id="future">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="section-content">
+          <span class="section-number">08</span>
+          <h2>The Future of Cybersecurity</h2>
+          <p>As technology evolves, both attackers and defenders are adapting to new battlegrounds:</p>
+        </div>
+      </div>
+
+      <div class="future-grid">
+        <article class="future-card">
+          <h3>Artificial Intelligence</h3>
+          <p>Attackers use AI for deepfakes and polymorphic malware. Defenders use AI to analyze billions of security events and spot anomalies.</p>
+        </article>
+        <article class="future-card">
+          <h3>Quantum Computing</h3>
+          <p>Future quantum computers could break today's encryption, driving a global transition toward Post-Quantum Cryptography (PQC).</p>
+        </article>
+        <article class="future-card">
+          <h3>IoT Expansion</h3>
+          <p>Billions of smart home devices, medical implants, and connected vehicles expand the attack surface with millions of new entry points.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
       <h2>Stay Informed, Stay Secure</h2>
-      <p>Cybersecurity isn't a one-time setup—it's an ongoing practice. Start with the basics above, build from there, and you'll be far ahead of most targets.</p>
-      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <p>Cybersecurity isn't a one-time setup—it's an ongoing practice.</p>
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
         <a href="#" class="btn">Learn More</a>
         <a href="#" class="btn btn-secondary">Get Started</a>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
   <footer>
     <div class="container">
       <p>Built as an educational resource on cybersecurity fundamentals</p>
     </div>
   </footer>
-
-  <script>
-    // Scroll reveal observer
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-    document.querySelectorAll('.reveal, .reveal-decode, .reveal-terminal, .reveal-stream, .reveal-grid, .reveal-glitch, .reveal-scale, .reveal-slide-left, .reveal-slide-right').forEach(el => {
-      observer.observe(el);
-    });
-
-    // Matrix rain background - optimized
-    (function() {
-      const canvas = document.getElementById('matrixCanvas');
-      const ctx = canvas.getContext('2d');
-      
-      const wavecolor = { r: 0, g: 255, b: 255 };
-      const font_size = 16; // Slightly smaller = more columns but faster frame rate
-      const chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレワヲン0123456789";
-      const characters = chars.split("");
-      let columns = 0;
-      let drops = [];
-      let lastFrame = 0;
-      const frameInterval = 50; // ~20fps - faster
-      
-      function resize() {
-        canvas.height = window.innerHeight;
-        canvas.width = window.innerWidth;
-        columns = Math.ceil(canvas.width / font_size);
-        drops = new Array(columns).fill(1);
-      }
-      
-      function draw(now) {
-        if (now - lastFrame < frameInterval) {
-          requestAnimationFrame(draw);
-          return;
-        }
-        lastFrame = now;
-        
-        ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        
-        ctx.font = font_size + "px monospace";
-        ctx.fillStyle = "rgba(0, 255, 255, 0.6)";
-        
-        for (let i = 0; i < drops.length; i++) {
-          const text = characters[Math.floor(Math.random() * characters.length)];
-          const x = i * font_size;
-          const y = drops[i] * font_size;
-          
-          ctx.fillText(text, x, y);
-          
-          drops[i]++;
-          if (y > canvas.height && Math.random() > 0.985) {
-            drops[i] = 0;
-          }
-        }
-        
-        requestAnimationFrame(draw);
-      }
-      
-      resize();
-      window.addEventListener('resize', resize);
-      requestAnimationFrame(draw);
-    })();
-  </script>
 </body>
 </html>
