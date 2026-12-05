@@ -8,665 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --teal: #00d9c2;
-      --dark-teal: #006666;
-      --aqua: #40e0d0;
-      --light-aqua: #f0fdfa;
-      --black: #0a0a0a;
-      --dark-bg: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
-      --card-bg: #0f1a1a;
-      --border: #00d9c2;
-      --text: #e0f7f5;
-      --text-muted: #8fd0cc;
-      --radius: 4px;
-    }
-
-    body {
-      font-family: 'Open Sans', sans-serif;
-      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    .container {
-      max-width: 1024px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header with image background */
-    header {
-      position: relative;
-      background: url('photos/cy.jpg') center/cover no-repeat;
-      padding: 80px 0;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(10, 10, 10, 0.65);
-      z-index: 1;
-    }
-
-    header .container {
-      position: relative;
-      z-index: 2;
-    }
-
-    .logo {
-      font-family: 'VT323', monospace;
-      font-size: 3rem;
-      color: #40e0d0;
-      text-decoration: none;
-      letter-spacing: 2px;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-    }
-
-    .subtitle {
-      font-family: 'Open Sans', sans-serif;
-      font-size: 1.1rem;
-      color: #ffffff;
-      margin-top: 12px;
-      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
-    }
-
-    .top-bar {
-      display: block;
-      text-align: center;
-    }
-
-    .page-nav {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 20px;
-    }
-
-    nav {
-      margin-top: 20px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .page-nav a {
-      font-family: 'VT323', monospace;
-      font-size: 1.1rem;
-      color: #00ffff;
-      text-decoration: none;
-      padding: 8px 16px;
-      background: #000000;
-      border: 2px solid #00ffff;
-      border-radius: 6px;
-      transition: all 0.2s ease;
-      display: inline-block;
-    }
-
-    .page-nav a:hover {
-      color: #000000;
-      background: #00ffff;
-    }
-
-    nav a {
-      font-family: 'VT323', monospace;
-      font-size: 1.1rem;
-      color: #40e0d0;
-      text-decoration: none;
-      padding: 8px 16px;
-      background: var(--card-bg);
-      border: 2px solid var(--teal);
-      border-radius: 6px;
-      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
-      transition: all 0.2s ease;
-      display: inline-block;
-    }
-
-    nav a:hover {
-      color: #ffffff;
-      background: #00d9c2;
-      border-color: #ffffff;
-    }
-
-    /* Content sections */
-    .content-section {
-      background: transparent;
-      padding: 40px 0;
-      border-bottom: 2px solid var(--teal);
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 32px;
-      background: var(--card-bg);
-      border: 2px solid var(--teal);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-    }
-
-    .section-icon {
-      width: 40px;
-      height: 40px;
-      background: var(--teal);
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .section-icon svg {
-      width: 20px;
-      height: 20px;
-      fill: var(--black);
-    }
-
-    .section-image {
-      margin: 32px 0;
-      text-align: center;
-    }
-
-    .section-image img {
-      max-width: 100%;
-      height: auto;
-      border: 2px solid var(--teal);
-      border-radius: var(--radius);
-    }
-
-    .section-number {
-      font-family: 'VT323', monospace;
-      font-size: 2rem;
-      color: var(--teal);
-      flex-shrink: 0;
-    }
-
-    .section-content h2 {
-      font-family: 'VT323', monospace;
-      font-size: 1.75rem;
-      color: var(--aqua);
-      margin-bottom: 16px;
-      letter-spacing: 1px;
-    }
-
-    .section-content p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 16px;
-    }
-
-    .section-content img {
-      width: 100%;
-      max-width: 350px;
-      border-radius: 4px;
-      border: 2px solid var(--teal);
-      display: block;
-      margin: 24px auto;
-    }
-
-    .bullet-list {
-      margin: 16px 0 16px 24px;
-    }
-
-    .bullet-list li {
-      margin-bottom: 8px;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .bullet-list strong {
-      color: var(--teal);
-    }
-
-    /* CIA Grid */
-    .cia-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-
-    .cia-card {
-      background: var(--card-bg);
-      border: 2px solid var(--teal);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .cia-card h3 {
-      font-family: 'VT323', monospace;
-      font-size: 1.25rem;
-      color: var(--teal);
-      margin-bottom: 8px;
-    }
-
-    .cia-card p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0;
-    }
-
-    /* Threats Grid */
-    .threats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-
-    .threat-card {
-      background: var(--card-bg);
-      border: 2px solid var(--teal);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .threat-card h3 {
-      font-family: 'VT323', monospace;
-      font-size: 1.1rem;
-      color: var(--teal);
-      margin-bottom: 8px;
-    }
-
-    .threat-card p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0;
-    }
-
-    /* Domains table */
-    .domains-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 24px;
-      background: var(--card-bg);
-      border: 2px solid var(--teal);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .domains-table th,
-    .domains-table td {
-      padding: 12px 16px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .domains-table th {
-      background: var(--teal);
-      color: var(--black);
-      font-family: 'VT323', monospace;
-      font-size: 0.9rem;
-      letter-spacing: 1px;
-    }
-
-    .domains-table td {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-    }
-
-    .domains-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Strategies List */
-    .strategies-list {
-      margin-top: 24px;
-    }
-
-    .strategy-item {
-      background: var(--card-bg);
-      border: 2px solid var(--teal);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      margin-bottom: 12px;
-    }
-
-    .strategy-item h3 {
-      font-family: 'VT323', monospace;
-      font-size: 1.1rem;
-      color: var(--teal);
-      margin-bottom: 8px;
-    }
-
-    .strategy-item p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0;
-    }
-
-    /* Habits List */
-    .habits-list {
-      margin-top: 24px;
-    }
-
-    .habit-item {
-      display: flex;
-      gap: 16px;
-      background: var(--card-bg);
-      border: 2px solid var(--teal);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      margin-bottom: 12px;
-      align-items: flex-start;
-    }
-
-    .habit-number {
-      width: 28px;
-      height: 28px;
-      background: var(--teal);
-      color: var(--black);
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'VT323', monospace;
-      font-size: 1rem;
-      flex-shrink: 0;
-    }
-
-    .habit-content h4 {
-      font-family: 'VT323', monospace;
-      font-size: 1rem;
-      color: var(--teal);
-      margin-bottom: 4px;
-    }
-
-    .habit-content p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0;
-    }
-
-    /* Future trends grid */
-    .future-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-
-    .future-card {
-      background: var(--card-bg);
-      border: 2px solid var(--teal);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .future-card h3 {
-      font-family: 'VT323', monospace;
-      font-size: 1.1rem;
-      color: var(--teal);
-      margin-bottom: 8px;
-    }
-
-    .future-card p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0;
-    }
-
-    /* Careers Grid */
-    .careers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-
-    .career-card {
-      background: var(--card-bg);
-      border: 2px solid var(--teal);
-      border-radius: var(--radius);
-      padding: 20px;
-      text-align: center;
-    }
-
-    .career-tag {
-      display: inline-block;
-      font-family: 'VT323', monospace;
-      font-size: 0.75rem;
-      color: #ffffff;
-      background: var(--dark-teal);
-      padding: 4px 12px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-      letter-spacing: 1px;
-    }
-
-    .career-card h3 {
-      font-family: 'VT323', monospace;
-      font-size: 1.1rem;
-      color: var(--teal);
-      margin-bottom: 8px;
-    }
-
-    .career-card p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0;
-    }
-
-    /* CTA Section */
-    .cta-section {
-      background: var(--dark-bg);
-      padding: 40px 0;
-      text-align: center;
-      border-top: 2px solid var(--aqua);
-    }
-
-    .cta-section h2 {
-      font-family: 'VT323', monospace;
-      font-size: 1.75rem;
-      color: #40e0d0;
-      margin-bottom: 16px;
-      letter-spacing: 1px;
-    }
-
-    .cta-section p {
-      color: #e0e0e0;
-      font-size: 1rem;
-      margin-bottom: 24px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 28px;
-      background: #00d9c2;
-      color: var(--black);
-      font-family: 'VT323', monospace;
-      font-size: 1.1rem;
-      font-weight: bold;
-      border: 3px solid var(--black);
-      border-radius: 6px;
-      text-decoration: none;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      letter-spacing: 1px;
-    }
-
-    .btn:hover {
-      background: #00ffea;
-    }
-
-    .btn-secondary {
-      margin-left: 12px;
-      background: transparent;
-      color: #00d9c2;
-      border: 3px solid #00d9c2;
-      border-radius: 6px;
-      font-family: 'VT323', monospace;
-      font-size: 1.1rem;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    .btn-secondary:hover {
-      background: #00d9c2;
-      color: var(--black);
-    }
-
-    .btn-secondary:active {
-    }
-
-    /* Video Section */
-    .video-section {
-      background: var(--card-bg);
-      border: 2px solid var(--teal);
-      border-radius: var(--radius);
-      padding: 24px;
-      margin: 32px 0;
-      text-align: center;
-    }
-
-    .video-section h3 {
-      font-family: 'VT323', monospace;
-      font-size: 1.25rem;
-      color: var(--teal);
-      margin-bottom: 16px;
-      letter-spacing: 1px;
-    }
-
-    .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: var(--radius);
-      border: 2px solid var(--teal);
-    }
-
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    /* Widget Section */
-    .widget-section {
-      background: var(--card-bg);
-      border: 2px solid var(--teal);
-      border-radius: var(--radius);
-      padding: 24px;
-      margin: 32px 0;
-      text-align: center;
-    }
-
-    .widget-section h3 {
-      font-family: 'VT323', monospace;
-      font-size: 1.25rem;
-      color: var(--teal);
-      margin-bottom: 16px;
-      letter-spacing: 1px;
-    }
-
-    .widget-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .widget-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 24px;
-      background: var(--dark-bg);
-      color: var(--aqua);
-      border: 2px solid var(--teal);
-      border-radius: 6px;
-      font-family: 'VT323', monospace;
-      font-size: 1.1rem;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .widget-btn:hover {
-      background: var(--teal);
-      color: var(--black);
-    }
-
-    .widget-btn.liked {
-      background: #e74c3c;
-      color: #ffffff;
-      border-color: #e74c3c;
-    }
-
-    footer {
-      background: var(--black);
-      border-top: 2px solid var(--teal);
-      padding: 24px 0;
-      text-align: center;
-    }
-
-    footer p {
-      color: #a0a0a0;
-      font-size: 0.875rem;
-      margin-bottom: 0;
-      font-family: 'Open Sans', sans-serif;
-    }
-
-    @media (max-width: 768px) {
-      .container {
-        padding: 0 16px;
-      }
-
-      header {
-        padding: 60px 0;
-      }
-
-      .logo {
-        font-size: 2.25rem;
-      }
-
-      nav a {
-        font-size: 1rem;
-        margin: 0 12px;
-      }
-
-      .section-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-      }
-
-      .section-number {
-        font-size: 1.5rem;
-      }
-
-      .cia-grid,
-      .threats-grid,
-      .careers-grid,
-      .future-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
@@ -698,11 +40,8 @@
   <section class="content-section" id="why">
     <div class="container">
       <div class="section-header">
-        <div class="section-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
+        <span class="section-number">01</span>
         <div class="section-content">
-          <span class="section-number">01</span>
           <h2>Why Cybersecurity Matters</h2>
           <p>Modern society relies heavily on interconnected digital infrastructure. Every banking transaction, medical record, power grid operation, and personal communication travels over networks. When these systems fail or are compromised, the consequences extend far beyond the screen:</p>
         </div>
@@ -720,11 +59,8 @@
   <section class="content-section" id="cia">
     <div class="container">
       <div class="section-header">
-        <div class="section-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/></svg>
-        </div>
+        <span class="section-number">02</span>
         <div class="section-content">
-          <span class="section-number">02</span>
           <h2>Core Principles: The CIA Triad &amp; Beyond</h2>
           <p>Every cybersecurity framework, policy, and tool is built around three foundational pillars known as the CIA Triad:</p>
         </div>
@@ -734,16 +70,16 @@
         <img src="photos/lock.jpg" alt="Confidentiality lock icon" loading="lazy">
       </div>
 
-      <div class="cia-grid">
-        <article class="cia-card">
+      <div class="grid">
+        <article class="grid-item">
           <h3>Confidentiality</h3>
           <p>Ensuring sensitive information is accessed only by authorized individuals. Tools: Encryption, access controls, passwords.</p>
         </article>
-        <article class="cia-card">
+        <article class="grid-item">
           <h3>Integrity</h3>
           <p>Guaranteeing data remains accurate, complete, and unaltered during storage or transmission unless modified by an authorized party. Tools: Cryptographic hashing, digital signatures, file permissions.</p>
         </article>
-        <article class="cia-card">
+        <article class="grid-item">
           <h3>Availability</h3>
           <p>Ensuring systems, networks, and data are reliably accessible to authorized users whenever needed. Tools: Redundant servers, backups, DDoS mitigation.</p>
         </article>
@@ -756,11 +92,8 @@
   <section class="content-section" id="threats">
     <div class="container">
       <div class="section-header">
-        <div class="section-icon">
-          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M17 8h-1.5a2 2 0 0 0 0 4H17"/></svg>
-        </div>
+        <span class="section-number">03</span>
         <div class="section-content">
-          <span class="section-number">03</span>
           <h2>The Threat Landscape: Who and What</h2>
           <p>Cyber threats come from different threat actors with varying motives:</p>
         </div>
@@ -773,7 +106,7 @@
         <li><strong>Insider Threats:</strong> Current or former employees, contractors, or partners who misuse their legitimate access—either maliciously or accidentally.</li>
       </ul>
 
-      <h3 style="font-family:'VT323', monospace; font-size:1.25rem; color:var(--teal); margin:24px 0 12px 0; letter-spacing:1px;">Common Attack Vectors</h3>
+      <h3 style="font-family:'VT323', monospace; font-size:1.1rem; color:var(--teal); margin:24px 0 12px 0; letter-spacing:1px;">Common Attack Vectors</h3>
       <ul class="bullet-list">
         <li><strong>Social Engineering &amp; Phishing:</strong> Manipulating human psychology rather than hacking code. Deceptive emails, texts (smishing), or voice calls (vishing) pretending to be trusted entities.</li>
         <li><strong>Malware:</strong> Ransomware, Trojans, Spyware &amp; Keyloggers, and Worms that self-replicate across networks.</li>
@@ -788,11 +121,8 @@
   <section class="content-section" id="defense">
     <div class="container">
       <div class="section-header">
-        <div class="section-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
+        <span class="section-number">04</span>
         <div class="section-content">
-          <span class="section-number">04</span>
           <h2>How Defense Works: Strategy &amp; Technology</h2>
           <p>Effective security does not rely on a single tool; it uses Defense in Depth—layering multiple security controls so that if one fails, another stops the attack.</p>
         </div>
@@ -802,7 +132,7 @@
         <img src="photos/shield.jpg" alt="Defense and protection shield" loading="lazy">
       </div>
 
-      <h3 style="font-family:'VT323', monospace; font-size:1.25rem; color:var(--teal); margin:20px 0 12px 0; letter-spacing:1px;">Technical Controls</h3>
+      <h3 style="font-family:'VT323', monospace; font-size:1.1rem; color:var(--teal); margin:20px 0 12px 0; letter-spacing:1px;">Technical Controls</h3>
       <ul class="bullet-list">
         <li><strong>Encryption:</strong> Converting readable data (plaintext) into scrambled, unreadable data (ciphertext) using mathematical algorithms.</li>
         <li><strong>Authentication &amp; Access Control:</strong> Multi-Factor Authentication (MFA) and the Principle of Least Privilege (PoLP)—giving users only the bare minimum access necessary.</li>
@@ -811,13 +141,13 @@
         <li><strong>Patch Management:</strong> Regularly updating systems and software to fix known security flaws before attackers exploit them.</li>
       </ul>
 
-      <h3 style="font-family:'VT323', monospace; font-size:1.25rem; color:var(--teal); margin:24px 0 12px 0; letter-spacing:1px;">Architectural &amp; Operational Models</h3>
-      <div class="strategies-list">
-        <article class="strategy-item">
+      <h3 style="font-family:'VT323', monospace; font-size:1.1rem; color:var(--teal); margin:24px 0 12px 0; letter-spacing:1px;">Architectural &amp; Operational Models</h3>
+      <div class="grid">
+        <article class="grid-item">
           <h3>Zero Trust Architecture</h3>
           <p>A security model built on "never trust, always verify." Strict identity verification for every person and device, regardless of location.</p>
         </article>
-        <article class="strategy-item">
+        <article class="grid-item">
           <h3>Incident Response Lifecycle</h3>
           <p>A structured plan for handling breaches: Preparation, Detection &amp; Analysis, Containment, Eradication &amp; Recovery, and Post-Incident Activity.</p>
         </article>
@@ -828,106 +158,100 @@
   <section class="content-section" id="domains">
     <div class="container">
       <div class="section-header">
-        <div class="section-icon">
-          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h12"/><path d="M12 12v4"/></svg>
-        </div>
+        <span class="section-number">05</span>
         <div class="section-content">
-          <span class="section-number">05</span>
           <h2>Major Domains of the Cybersecurity Industry</h2>
           <p>Cybersecurity is a massive field divided into specialized branches:</p>
         </div>
       </div>
 
-      <table class="domains-table">
-        <thead>
-          <tr>
-            <th>Domain</th>
-            <th>Focus Area</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Network Security</strong></td>
-            <td>Securing routers, switches, firewalls, VPNs, and wireless networks from unauthorized access.</td>
-          </tr>
-          <tr>
-            <td><strong>Application Security (AppSec)</strong></td>
-            <td>Integrating security testing into the software development lifecycle (DevSecOps) to eliminate code bugs.</td>
-          </tr>
-          <tr>
-            <td><strong>Cloud Security</strong></td>
-            <td>Configuring and protecting data, identities, and workloads hosted on cloud providers (AWS, Azure, Google Cloud).</td>
-          </tr>
-          <tr>
-            <td><strong>Offensive Security (Red Teaming)</strong></td>
-            <td>Ethical hacking, penetration testing, and vulnerability assessments—simulating real attacks to find weaknesses first.</td>
-          </tr>
-          <tr>
-            <td><strong>Defensive Security (Blue Teaming)</strong></td>
-            <td>Monitoring Security Operations Centers (SOCs), analyzing logs, hunting threats, and responding to incidents.</td>
-          </tr>
-          <tr>
-            <td><strong>Digital Forensics &amp; Incident Response (DFIR)</strong></td>
-            <td>Investigating breaches to preserve legal evidence, trace attacker steps, and restore systems.</td>
-          </tr>
-          <tr>
-            <td><strong>Governance, Risk, and Compliance (GRC)</strong></td>
-            <td>Writing security policies, auditing risk, and ensuring compliance with laws like GDPR, HIPAA, and PCI-DSS.</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Focus Area</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Network Security</strong></td>
+              <td>Securing routers, switches, firewalls, VPNs, and wireless networks from unauthorized access.</td>
+            </tr>
+            <tr>
+              <td><strong>Application Security (AppSec)</strong></td>
+              <td>Integrating security testing into the software development lifecycle (DevSecOps) to eliminate code bugs.</td>
+            </tr>
+            <tr>
+              <td><strong>Cloud Security</strong></td>
+              <td>Configuring and protecting data, identities, and workloads hosted on cloud providers (AWS, Azure, Google Cloud).</td>
+            </tr>
+            <tr>
+              <td><strong>Offensive Security (Red Teaming)</strong></td>
+              <td>Ethical hacking, penetration testing, and vulnerability assessments—simulating real attacks to find weaknesses first.</td>
+            </tr>
+            <tr>
+              <td><strong>Defensive Security (Blue Teaming)</strong></td>
+              <td>Monitoring Security Operations Centers (SOCs), analyzing logs, hunting threats, and responding to incidents.</td>
+            </tr>
+            <tr>
+              <td><strong>Digital Forensics &amp; Incident Response (DFIR)</strong></td>
+              <td>Investigating breaches to preserve legal evidence, trace attacker steps, and restore systems.</td>
+            </tr>
+            <tr>
+              <td><strong>Governance, Risk, and Compliance (GRC)</strong></td>
+              <td>Writing security policies, auditing risk, and ensuring compliance with laws like GDPR, HIPAA, and PCI-DSS.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
   <section class="content-section" id="habits">
     <div class="container">
       <div class="section-header">
-        <div class="section-icon">
-          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        </div>
+        <span class="section-number">06</span>
         <div class="section-content">
-          <span class="section-number">06</span>
           <h2>Essential Security Hygiene for Individuals</h2>
           <p>Because human error is a primary factor in most breaches, basic daily habits provide the strongest defense:</p>
         </div>
       </div>
 
-      <div class="habits-list">
-        <article class="habit-item">
-          <div class="habit-number">1</div>
-          <div class="habit-content">
-            <h4>Use a Password Manager</h4>
-            <p>Generate and store long, complex, unique passwords for every account.</p>
-          </div>
-        </article>
-        <article class="habit-item">
-          <div class="habit-number">2</div>
-          <div class="habit-content">
-            <h4>Enable MFA Everywhere</h4>
-            <p>Prioritize app-based authenticators or hardware security keys over SMS text codes.</p>
-          </div>
-        </article>
-        <article class="habit-item">
-          <div class="habit-number">3</div>
-          <div class="habit-content">
-            <h4>Keep Software Updated</h4>
-            <p>Turn on automatic updates for phones, computers, browsers, and routers.</p>
-          </div>
-        </article>
-        <article class="habit-item">
-          <div class="habit-number">4</div>
-          <div class="habit-content">
-            <h4>Verify Before Clicking</h4>
-            <p>Treat unexpected links and urgent payment requests with skepticism.</p>
-          </div>
-        </article>
-        <article class="habit-item">
-          <div class="habit-number">5</div>
-          <div class="habit-content">
-            <h4>Maintain Offline Backups</h4>
-            <p>Follow the 3-2-1 Backup Rule: 3 copies, 2 media types, 1 copy offsite or offline.</p>
-          </div>
-        </article>
+      <div class="habit-item">
+        <div class="habit-number">1</div>
+        <div class="habit-content">
+          <h4>Use a Password Manager</h4>
+          <p>Generate and store long, complex, unique passwords for every account.</p>
+        </div>
+      </div>
+      <div class="habit-item">
+        <div class="habit-number">2</div>
+        <div class="habit-content">
+          <h4>Enable MFA Everywhere</h4>
+          <p>Prioritize app-based authenticators or hardware security keys over SMS text codes.</p>
+        </div>
+      </div>
+      <div class="habit-item">
+        <div class="habit-number">3</div>
+        <div class="habit-content">
+          <h4>Keep Software Updated</h4>
+          <p>Turn on automatic updates for phones, computers, browsers, and routers.</p>
+        </div>
+      </div>
+      <div class="habit-item">
+        <div class="habit-number">4</div>
+        <div class="habit-content">
+          <h4>Verify Before Clicking</h4>
+          <p>Treat unexpected links and urgent payment requests with skepticism.</p>
+        </div>
+      </div>
+      <div class="habit-item">
+        <div class="habit-number">5</div>
+        <div class="habit-content">
+          <h4>Maintain Offline Backups</h4>
+          <p>Follow the 3-2-1 Backup Rule: 3 copies, 2 media types, 1 copy offsite or offline.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -935,33 +259,30 @@
   <section class="content-section" id="careers">
     <div class="container">
       <div class="section-header">
-        <div class="section-icon">
-          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        </div>
+        <span class="section-number">07</span>
         <div class="section-content">
-          <span class="section-number">07</span>
           <h2>Careers in the Field</h2>
           <p>Cybersecurity offers plenty of career paths—not all require heavy coding:</p>
         </div>
       </div>
 
-      <div class="careers-grid">
-        <article class="career-card">
+      <div class="grid">
+        <article class="grid-item">
           <span class="career-tag">Blue Team</span>
           <h3>Defenders</h3>
           <p>Analysts who monitor networks and respond to attacks.</p>
         </article>
-        <article class="career-card">
+        <article class="grid-item">
           <span class="career-tag">Red Team</span>
           <h3>Ethical Hackers</h3>
           <p>Specialists who legally test systems to find weak spots.</p>
         </article>
-        <article class="career-card">
+        <article class="grid-item">
           <span class="career-tag">Architecture</span>
           <h3>Builders</h3>
           <p>Engineers who design secure cloud systems and apps.</p>
         </article>
-        <article class="career-card">
+        <article class="grid-item">
           <span class="career-tag">Policy</span>
           <h3>Risk Advisors</h3>
           <p>Professionals focused on privacy laws and emergency planning.</p>
@@ -973,26 +294,23 @@
   <section class="content-section" id="future">
     <div class="container">
       <div class="section-header">
-        <div class="section-icon">
-          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        </div>
+        <span class="section-number">08</span>
         <div class="section-content">
-          <span class="section-number">08</span>
           <h2>The Future of Cybersecurity</h2>
           <p>As technology evolves, both attackers and defenders are adapting to new battlegrounds:</p>
         </div>
       </div>
 
-      <div class="future-grid">
-        <article class="future-card">
+      <div class="grid">
+        <article class="grid-item">
           <h3>Artificial Intelligence</h3>
           <p>Attackers use AI for deepfakes and polymorphic malware. Defenders use AI to analyze billions of security events and spot anomalies.</p>
         </article>
-        <article class="future-card">
+        <article class="grid-item">
           <h3>Quantum Computing</h3>
           <p>Future quantum computers could break today's encryption, driving a global transition toward Post-Quantum Cryptography (PQC).</p>
         </article>
-        <article class="future-card">
+        <article class="grid-item">
           <h3>IoT Expansion</h3>
           <p>Billions of smart home devices, medical implants, and connected vehicles expand the attack surface with millions of new entry points.</p>
         </article>
