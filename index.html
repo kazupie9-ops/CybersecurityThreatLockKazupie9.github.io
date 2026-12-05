@@ -82,12 +82,43 @@
       text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
     }
 
+    .top-bar {
+      display: block;
+      text-align: center;
+    }
+
+    .page-nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
     nav {
       margin-top: 20px;
       display: flex;
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .page-nav a {
+      font-family: 'VT323', monospace;
+      font-size: 1.1rem;
+      color: #00ffff;
+      text-decoration: none;
+      padding: 8px 16px;
+      background: #000000;
+      border: 2px solid #00ffff;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    .page-nav a:hover {
+      color: #000000;
+      background: #00ffff;
     }
 
     nav a {
@@ -99,7 +130,6 @@
       background: var(--card-bg);
       border: 2px solid var(--teal);
       border-radius: 6px;
-      box-shadow: 3px 3px 0px var(--black);
       text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
       transition: all 0.2s ease;
       display: inline-block;
@@ -109,8 +139,6 @@
       color: #ffffff;
       background: #00d9c2;
       border-color: #ffffff;
-      box-shadow: 4px 4px 0px var(--black);
-      transform: translate(-2px, -2px);
     }
 
     /* Content sections */
@@ -129,7 +157,6 @@
       border: 2px solid var(--teal);
       border-radius: var(--radius);
       padding: 16px 20px;
-      box-shadow: 4px 4px 0px var(--black);
     }
 
     .section-icon {
@@ -159,7 +186,6 @@
       height: auto;
       border: 2px solid var(--teal);
       border-radius: var(--radius);
-      box-shadow: 4px 4px 0px var(--black);
     }
 
     .section-number {
@@ -219,7 +245,6 @@
       border: 2px solid var(--teal);
       border-radius: var(--radius);
       padding: 20px;
-      box-shadow: 4px 4px 0px var(--black);
     }
 
     .cia-card h3 {
@@ -248,7 +273,6 @@
       border: 2px solid var(--teal);
       border-radius: var(--radius);
       padding: 20px;
-      box-shadow: 4px 4px 0px var(--black);
     }
 
     .threat-card h3 {
@@ -273,7 +297,6 @@
       border: 2px solid var(--teal);
       border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: 4px 4px 0px var(--black);
     }
 
     .domains-table th,
@@ -311,7 +334,6 @@
       border-radius: var(--radius);
       padding: 16px 20px;
       margin-bottom: 12px;
-      box-shadow: 4px 4px 0px var(--black);
     }
 
     .strategy-item h3 {
@@ -340,7 +362,6 @@
       border-radius: var(--radius);
       padding: 16px 20px;
       margin-bottom: 12px;
-      box-shadow: 4px 4px 0px var(--black);
       align-items: flex-start;
     }
 
@@ -384,7 +405,6 @@
       border: 2px solid var(--teal);
       border-radius: var(--radius);
       padding: 20px;
-      box-shadow: 4px 4px 0px var(--black);
     }
 
     .future-card h3 {
@@ -413,7 +433,6 @@
       border: 2px solid var(--teal);
       border-radius: var(--radius);
       padding: 20px;
-      box-shadow: 4px 4px 0px var(--black);
       text-align: center;
     }
 
@@ -481,34 +500,13 @@
       border-radius: 6px;
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 6px 6px 0px var(--black);
       position: relative;
       overflow: hidden;
       letter-spacing: 1px;
     }
 
-    .btn::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
-      transform: translateX(-100%);
-      transition: transform 0.6s;
-    }
-
-    .btn:hover::before {
-      transform: translateX(100%);
-    }
-
     .btn:hover {
       background: #00ffea;
-      box-shadow: 8px 8px 0px var(--black), 0 0 20px var(--aqua);
-      transform: translate(-3px, -3px);
-    }
-
-    .btn:active {
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0px var(--black);
     }
 
     .btn-secondary {
@@ -517,7 +515,6 @@
       color: #00d9c2;
       border: 3px solid #00d9c2;
       border-radius: 6px;
-      box-shadow: 6px 6px 0px #00d9c2;
       font-family: 'VT323', monospace;
       font-size: 1.1rem;
       font-weight: bold;
@@ -527,13 +524,97 @@
     .btn-secondary:hover {
       background: #00d9c2;
       color: var(--black);
-      box-shadow: 8px 8px 0px #00d9c2, 0 0 25px #00d9c2;
-      transform: translate(-3px, -3px);
     }
 
     .btn-secondary:active {
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0px #00d9c2;
+    }
+
+    /* Video Section */
+    .video-section {
+      background: var(--card-bg);
+      border: 2px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin: 32px 0;
+      text-align: center;
+    }
+
+    .video-section h3 {
+      font-family: 'VT323', monospace;
+      font-size: 1.25rem;
+      color: var(--teal);
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 2px solid var(--teal);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Widget Section */
+    .widget-section {
+      background: var(--card-bg);
+      border: 2px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin: 32px 0;
+      text-align: center;
+    }
+
+    .widget-section h3 {
+      font-family: 'VT323', monospace;
+      font-size: 1.25rem;
+      color: var(--teal);
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    .widget-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .widget-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--dark-bg);
+      color: var(--aqua);
+      border: 2px solid var(--teal);
+      border-radius: 6px;
+      font-family: 'VT323', monospace;
+      font-size: 1.1rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .widget-btn:hover {
+      background: var(--teal);
+      color: var(--black);
+    }
+
+    .widget-btn.liked {
+      background: #e74c3c;
+      color: #ffffff;
+      border-color: #e74c3c;
     }
 
     footer {
@@ -590,8 +671,18 @@
 <body>
   <header>
     <div class="container">
-      <a href="#" class="logo">CYBERSECURITY ESSENTIALS</a>
-      <div class="subtitle">An in-depth report on protecting digital systems and data from malicious attacks</div>
+      <div class="top-bar">
+        <div>
+          <a href="index.html" class="logo">CYBERSECURITY ESSENTIALS</a>
+          <div class="subtitle">An in-depth report on protecting digital systems and data from malicious attacks</div>
+        </div>
+        <nav class="page-nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="blog.html">Blog</a>
+        </nav>
+      </div>
       <nav>
         <a href="#why">Why It Matters</a>
         <a href="#cia">CIA Triad</a>
@@ -909,13 +1000,42 @@
     </div>
   </section>
 
+  <section class="content-section" id="video">
+    <div class="container">
+      <div class="video-section">
+        <h3>Watch: Cybersecurity Basics Explained</h3>
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/inWWhr5tnEA" title="Cybersecurity Basics" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="widgets">
+    <div class="container">
+      <div class="widget-section">
+        <h3>Share &amp; Like</h3>
+        <div class="widget-buttons">
+          <button class="widget-btn" id="likeBtn" onclick="toggleLike()">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span id="likeCount">Like (0)</span>
+          </button>
+          <button class="widget-btn" onclick="sharePage()">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+            Share
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="cta-section">
     <div class="container">
       <h2>Stay Informed, Stay Secure</h2>
       <p>Cybersecurity isn't a one-time setup—it's an ongoing practice.</p>
       <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-        <a href="#" class="btn">Learn More</a>
-        <a href="#" class="btn btn-secondary">Get Started</a>
+        <a href="gallery.html" class="btn">View Gallery</a>
+        <a href="blog.html" class="btn btn-secondary">Read Blog</a>
       </div>
     </div>
   </section>
@@ -925,5 +1045,42 @@
       <p>Built as an educational resource on cybersecurity fundamentals</p>
     </div>
   </footer>
+
+  <script>
+    let liked = false;
+    let likeCount = 0;
+
+    function toggleLike() {
+      liked = !liked;
+      likeCount += liked ? 1 : -1;
+      const btn = document.getElementById('likeBtn');
+      const count = document.getElementById('likeCount');
+      if (liked) {
+        btn.classList.add('liked');
+        count.textContent = `Liked (${likeCount})`;
+      } else {
+        btn.classList.remove('liked');
+        count.textContent = `Like (${likeCount})`;
+      }
+    }
+
+    function sharePage() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Cybersecurity Essentials',
+          text: 'Check out this in-depth guide to cybersecurity fundamentals!',
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(window.location.href).then(() => {
+            alert('Link copied to clipboard!');
+          });
+        } else {
+          alert('Copy this URL: ' + window.location.href);
+        }
+      }
+    }
+  </script>
 </body>
 </html>
