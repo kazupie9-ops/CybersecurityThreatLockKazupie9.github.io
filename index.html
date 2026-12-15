@@ -3,165 +3,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Cybersecurity Essentials: An in-depth guide to protecting digital systems and data">
-  <title>Cybersecurity Essentials | In-Depth Report</title>
+  <meta name="description" content="Cloud Computing: Powering the Modern Digital World — an in-depth guide to cloud storage, IaaS, PaaS, SaaS, and everyday cloud applications">
+  <title>Cloud Computing | Powering the Modern Digital World</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+  <div class="scroll-progress"></div>
+  <header class="animate-slide">
     <div class="container">
       <div class="top-bar">
         <div>
-          <a href="index.html" class="logo">CYBERSECURITY ESSENTIALS</a>
-          <div class="subtitle">An in-depth report on protecting digital systems and data from malicious attacks</div>
+          <a href="index.html" class="logo">BYTEOPIA CLOUD</a>
+          <div class="subtitle">Cloud Computing: Powering the Modern Digital World</div>
         </div>
         <nav class="page-nav">
           <a href="index.html">Home</a>
-          <a href="about.html">About</a>
-          <a href="gallery.html">Gallery</a>
-          <a href="blog.html">Blog</a>
+          <a href="#what">What Is Cloud</a>
+          <a href="#storage">Cloud Storage</a>
+          <a href="#models">Service Models</a>
+          <a href="#applications">Applications</a>
+          <a href="#pros-cons">Pros &amp; Cons</a>
         </nav>
       </div>
       <nav>
-        <a href="#why">Why It Matters</a>
-        <a href="#cia">CIA Triad</a>
-        <a href="#threats">Threat Landscape</a>
-        <a href="#defense">Defense Strategy</a>
-        <a href="#domains">Industry Domains</a>
-        <a href="#habits">Security Hygiene</a>
-        <a href="#future">Future Trends</a>
+        <a href="#what">What Is Cloud Computing?</a>
+        <a href="#storage">Cloud Storage</a>
+        <a href="#models">IaaS, PaaS, SaaS</a>
+        <a href="#applications">Everyday Apps</a>
+        <a href="#pros-cons">Advantages vs Challenges</a>
+        <a href="#conclusion">Conclusion</a>
       </nav>
     </div>
   </header>
 
-  <section class="content-section" id="why">
+  <section class="content-section animate-slide" id="what">
     <div class="container">
-      <div class="section-header">
-        <span class="section-number">01</span>
+        <div class="section-header animate-fade">
+          <span class="section-number">01</span>
         <div class="section-content">
-          <h2>Why Cybersecurity Matters</h2>
-          <p>Modern society relies heavily on interconnected digital infrastructure. Every banking transaction, medical record, power grid operation, and personal communication travels over networks. When these systems fail or are compromised, the consequences extend far beyond the screen:</p>
+          <h2>What Is Cloud Computing?</h2>
+          <p>In the past, if you wanted to store files, run heavy software, or host a website, you needed a powerful physical computer with a massive hard drive right in front of you. Today, much of that heavy lifting happens somewhere else entirely &mdash; in "the cloud."</p>
+          <p>Cloud computing is the on-demand delivery of computing services &mdash; including servers, storage, databases, networking, software, and analytics &mdash; over the internet. Instead of buying, owning, and maintaining physical data centers and servers, individuals and organizations can access technology services on an as-needed basis from a cloud provider (such as Amazon Web Services, Microsoft Azure, or Google Cloud).</p>
+          <p>Think of it like electricity: you don't need to build a power plant in your backyard to turn on a lamp. You simply plug into the electrical grid and pay for the power you use. Cloud computing works the exact same way for data and software.</p>
+          <button class="popup-trigger" onclick="openPopup()">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16"/></svg>
+            How Cloud Works
+          </button>
         </div>
       </div>
-
-      <ul class="bullet-list">
-        <li><strong>Financial Impact:</strong> Cybercrime costs the global economy trillions of dollars annually through direct theft, ransom payments, legal fees, and lost productivity during system outages.</li>
-        <li><strong>Data Privacy &amp; Identity Theft:</strong> Personally Identifiable Information (PII)—such as Social Security numbers, passwords, biometric data, and financial records—is stolen and sold on underground markets, leading to long-term financial ruin for individuals.</li>
-        <li><strong>Operational Continuity:</strong> A single successful attack can paralyze a business, hospital, or government agency for weeks, destroying customer trust and forcing smaller organizations into bankruptcy.</li>
-        <li><strong>National &amp; Physical Security:</strong> Modern warfare and espionage increasingly target critical infrastructure, including water treatment facilities, electrical grids, transportation networks, and defense contractors.</li>
-      </ul>
+      <div class="section-image animate-fade">
+        <img src="photos/cybersecurity.jpg" alt="Cloud computing data center" loading="lazy">
+      </div>
     </div>
   </section>
 
-  <section class="content-section" id="cia">
+  <section class="content-section animate-slide" id="storage">
     <div class="container">
-      <div class="section-header">
+        <div class="section-header animate-fade">
         <span class="section-number">02</span>
         <div class="section-content">
-          <h2>Core Principles: The CIA Triad &amp; Beyond</h2>
-          <p>Every cybersecurity framework, policy, and tool is built around three foundational pillars known as the CIA Triad:</p>
+          <h2>Cloud Storage: Your Digital Filing Cabinet</h2>
+          <p>Cloud storage is a model of computer data storage in which digital data is stored in logical pools across multiple physical servers, often in different locations around the world. Third-party hosting companies own and manage these massive facilities, known as data centers, ensuring your files are safe, backed up, and accessible 24/7.</p>
+          <p><strong>How it works:</strong> When you upload a photo, document, or video to the cloud, your device sends that file over the internet to a remote server. The cloud provider creates redundant copies of your file across different servers. This means that even if one server experiences a hardware failure, your data remains completely safe and accessible from any device with an internet connection.</p>
         </div>
       </div>
 
-      <div class="section-image">
-        <img src="photos/lock.jpg" alt="Confidentiality lock icon" loading="lazy">
+      <div class="section-image animate-fade">
+        <img src="photos/lock.jpg" alt="Cloud storage redundancy" loading="lazy">
       </div>
 
+      <h3 style="font-family:var(--font-display); font-size:1.1rem; color:var(--accent); margin:24px 0 12px 0; letter-spacing:1px;">Key Benefits of Cloud Storage</h3>
       <div class="grid">
-        <article class="grid-item">
-          <h3>Confidentiality</h3>
-          <p>Ensuring sensitive information is accessed only by authorized individuals. Tools: Encryption, access controls, passwords.</p>
+        <article class="grid-item animate-slide stagger-1">
+          <h3>Accessibility Anywhere</h3>
+          <p>Access your files from a laptop at school, a desktop at home, or a smartphone while traveling.</p>
         </article>
-        <article class="grid-item">
-          <h3>Integrity</h3>
-          <p>Guaranteeing data remains accurate, complete, and unaltered during storage or transmission unless modified by an authorized party. Tools: Cryptographic hashing, digital signatures, file permissions.</p>
+        <article class="grid-item animate-slide stagger-2">
+          <h3>Automatic Backups</h3>
+          <p>If your phone breaks or your laptop is stolen, your files aren't lost &mdash; log into your account on a new device.</p>
         </article>
-        <article class="grid-item">
-          <h3>Availability</h3>
-          <p>Ensuring systems, networks, and data are reliably accessible to authorized users whenever needed. Tools: Redundant servers, backups, DDoS mitigation.</p>
+        <article class="grid-item animate-slide stagger-3">
+          <h3>Seamless Collaboration</h3>
+          <p>Multiple people can view, edit, and comment on the exact same file simultaneously.</p>
+        </article>
+        <article class="grid-item animate-slide stagger-4">
+          <h3>Scalability</h3>
+          <p>Need more space? Upgrade your storage capacity with a few clicks instead of buying a new hard drive.</p>
         </article>
       </div>
-
-      <p style="margin-top:24px; font-size:0.875rem; color:var(--text-muted);"><strong>Note:</strong> Modern frameworks often expand this to include Non-Repudiation, which proves that a specific user performed an action so they cannot deny it later.</p>
     </div>
   </section>
 
-  <section class="content-section" id="threats">
+  <section class="content-section animate-slide" id="models">
     <div class="container">
-      <div class="section-header">
+        <div class="section-header animate-fade">
         <span class="section-number">03</span>
         <div class="section-content">
-          <h2>The Threat Landscape: Who and What</h2>
-          <p>Cyber threats come from different threat actors with varying motives:</p>
+          <h2>Cloud Services: The Three Main Models</h2>
+          <p>Cloud computing is an ecosystem divided into three primary service models. Understanding these models helps explain how both everyday users and massive tech companies rely on the cloud.</p>
         </div>
       </div>
 
-      <ul class="bullet-list">
-        <li><strong>Cybercriminals:</strong> Motivated by financial gain (e.g., ransomware gangs, credit card thieves).</li>
-        <li><strong>Nation-State Actors:</strong> Government-sponsored hackers conducting espionage, sabotage, or political interference.</li>
-        <li><strong>Hacktivists:</strong> Individuals or groups attacking targets to promote a political, social, or ideological agenda.</li>
-        <li><strong>Insider Threats:</strong> Current or former employees, contractors, or partners who misuse their legitimate access—either maliciously or accidentally.</li>
-      </ul>
-
-      <h3 style="font-family:'VT323', monospace; font-size:1.1rem; color:var(--teal); margin:24px 0 12px 0; letter-spacing:1px;">Common Attack Vectors</h3>
-      <ul class="bullet-list">
-        <li><strong>Social Engineering &amp; Phishing:</strong> Manipulating human psychology rather than hacking code. Deceptive emails, texts (smishing), or voice calls (vishing) pretending to be trusted entities.</li>
-        <li><strong>Malware:</strong> Ransomware, Trojans, Spyware &amp; Keyloggers, and Worms that self-replicate across networks.</li>
-        <li><strong>Denial-of-Service (DoS / DDoS):</strong> Overwhelming a website or network with massive floods of fake traffic from compromised devices (a botnet).</li>
-        <li><strong>Man-in-the-Middle (MitM):</strong> Secretly intercepting communications between two parties, commonly on unsecured public Wi-Fi.</li>
-        <li><strong>SQL Injection &amp; XSS:</strong> Exploiting poorly written website code to inject malicious commands or hijack user sessions.</li>
-        <li><strong>Zero-Day Exploits:</strong> Attacks targeting previously unknown software vulnerabilities before a patch is released.</li>
-      </ul>
+      <div class="grid">
+        <article class="card teal animate-slide stagger-1">
+          <span class="model-badge">IaaS</span>
+          <h3>Infrastructure as a Service</h3>
+          <p>The most basic category of cloud computing. Rent virtualized IT infrastructure &mdash; servers, virtual machines, storage, and networks &mdash; on a pay-as-you-go basis.</p>
+          <p style="margin-top:10px; font-size:0.8rem;"><strong>Who uses it:</strong> IT administrators and developers who want full control over operating systems and software without buying physical hardware.</p>
+          <p style="margin-top:6px; font-size:0.8rem;"><strong>Examples:</strong> AWS EC2, Microsoft Azure, Google Compute Engine.</p>
+        </article>
+        <article class="card aqua animate-slide stagger-2">
+          <span class="model-badge aqua">PaaS</span>
+          <h3>Platform as a Service</h3>
+          <p>Provides an on-demand environment for developing, testing, delivering, and managing software applications. Developers don't need to worry about setting up or managing the underlying infrastructure.</p>
+          <p style="margin-top:10px; font-size:0.8rem;"><strong>Who uses it:</strong> Software developers who want to focus purely on writing code and building apps.</p>
+          <p style="margin-top:6px; font-size:0.8rem;"><strong>Examples:</strong> Heroku, Google App Engine, AWS Elastic Beanstalk.</p>
+        </article>
+        <article class="card teal animate-slide stagger-3">
+          <span class="model-badge aqua">SaaS</span>
+          <h3>Software as a Service</h3>
+          <p>The most familiar model to everyday internet users. Software applications delivered over the internet, on demand, typically on a subscription or free-tier basis.</p>
+          <p style="margin-top:10px; font-size:0.8rem;"><strong>Who uses it:</strong> Everyday consumers, students, and business professionals.</p>
+          <p style="margin-top:6px; font-size:0.8rem;"><strong>Examples:</strong> Google Workspace, Microsoft 365, Zoom, Canva, Spotify.</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="content-section" id="defense">
+  <section class="content-section animate-slide" id="applications">
     <div class="container">
-      <div class="section-header">
+        <div class="section-header animate-fade">
         <span class="section-number">04</span>
         <div class="section-content">
-          <h2>How Defense Works: Strategy &amp; Technology</h2>
-          <p>Effective security does not rely on a single tool; it uses Defense in Depth—layering multiple security controls so that if one fails, another stops the attack.</p>
+          <h2>Everyday Applications of Cloud Computing</h2>
+          <p>Even if you don't work in tech, you likely use cloud computing dozens of times a day without realizing it. Here is how the cloud powers everyday life.</p>
         </div>
       </div>
 
-      <div class="section-image">
-        <img src="photos/shield.jpg" alt="Defense and protection shield" loading="lazy">
-      </div>
-
-      <h3 style="font-family:'VT323', monospace; font-size:1.1rem; color:var(--teal); margin:20px 0 12px 0; letter-spacing:1px;">Technical Controls</h3>
-      <ul class="bullet-list">
-        <li><strong>Encryption:</strong> Converting readable data (plaintext) into scrambled, unreadable data (ciphertext) using mathematical algorithms.</li>
-        <li><strong>Authentication &amp; Access Control:</strong> Multi-Factor Authentication (MFA) and the Principle of Least Privilege (PoLP)—giving users only the bare minimum access necessary.</li>
-        <li><strong>Firewalls &amp; Network Segmentation:</strong> Firewalls filter traffic based on security rules; segmentation divides networks into isolated zones to limit lateral movement.</li>
-        <li><strong>Endpoint Detection and Response (EDR):</strong> Monitoring software that detects suspicious behavior in real time on laptops, phones, and servers.</li>
-        <li><strong>Patch Management:</strong> Regularly updating systems and software to fix known security flaws before attackers exploit them.</li>
-      </ul>
-
-      <h3 style="font-family:'VT323', monospace; font-size:1.1rem; color:var(--teal); margin:24px 0 12px 0; letter-spacing:1px;">Architectural &amp; Operational Models</h3>
-      <div class="grid">
-        <article class="grid-item">
-          <h3>Zero Trust Architecture</h3>
-          <p>A security model built on "never trust, always verify." Strict identity verification for every person and device, regardless of location.</p>
+      <div class="usage-grid">
+        <article class="usage-item animate-slide stagger-1">
+          <span class="usage-icon">📚</span>
+          <h4>Productivity &amp; Education</h4>
+          <p>Google Workspace, Microsoft 365, Canva, and learning management systems like Google Classroom save your progress in real time in the cloud.</p>
         </article>
-        <article class="grid-item">
-          <h3>Incident Response Lifecycle</h3>
-          <p>A structured plan for handling breaches: Preparation, Detection &amp; Analysis, Containment, Eradication &amp; Recovery, and Post-Incident Activity.</p>
+        <article class="usage-item animate-slide stagger-2">
+          <span class="usage-icon">🎬</span>
+          <h4>Entertainment &amp; Streaming</h4>
+          <p>Netflix, YouTube, Spotify, and Disney+ store massive media libraries and stream them directly to your screen, adjusting quality to your internet speed.</p>
+        </article>
+        <article class="usage-item animate-slide stagger-3">
+          <span class="usage-icon">💬</span>
+          <h4>Social Media &amp; Communication</h4>
+          <p>Instagram, TikTok, Messenger, Discord, and WhatsApp process and store content on cloud servers, handling billions of users simultaneously.</p>
+        </article>
+        <article class="usage-item animate-slide stagger-4">
+          <span class="usage-icon">📷</span>
+          <h4>Personal Cloud Storage</h4>
+          <p>Google Drive, iCloud, Dropbox, and OneDrive sync photos and files across your phone, tablet, and laptop in the background.</p>
+        </article>
+        <article class="usage-item animate-slide stagger-5">
+          <span class="usage-icon">🎮</span>
+          <h4>Online Gaming</h4>
+          <p>Xbox Cloud Gaming and NVIDIA GeForce NOW run graphics-intensive games on remote servers and stream gameplay to any device &mdash; no expensive gaming PC needed.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="content-section" id="domains">
+  <section class="content-section animate-slide" id="pros-cons">
     <div class="container">
-      <div class="section-header">
+        <div class="section-header animate-fade">
         <span class="section-number">05</span>
         <div class="section-content">
-          <h2>Major Domains of the Cybersecurity Industry</h2>
-          <p>Cybersecurity is a massive field divided into specialized branches:</p>
+          <h2>Advantages vs. Challenges of Cloud Computing</h2>
+          <p>Cloud computing has transformed how we live and work, but it comes with both major benefits and important considerations.</p>
         </div>
       </div>
 
@@ -169,38 +187,22 @@
         <table>
           <thead>
             <tr>
-              <th>Domain</th>
-              <th>Focus Area</th>
+              <th>Advantages</th>
+              <th>Challenges</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Network Security</strong></td>
-              <td>Securing routers, switches, firewalls, VPNs, and wireless networks from unauthorized access.</td>
+              <td><strong>Cost Efficiency:</strong> Eliminates the upfront expense of buying hardware and running on-site servers.</td>
+              <td><strong>Internet Dependency:</strong> Without a reliable, high-speed internet connection, accessing cloud tools and files becomes difficult or impossible.</td>
             </tr>
             <tr>
-              <td><strong>Application Security (AppSec)</strong></td>
-              <td>Integrating security testing into the software development lifecycle (DevSecOps) to eliminate code bugs.</td>
+              <td><strong>Speed &amp; Agility:</strong> Vast amounts of computing resources can be provisioned in minutes.</td>
+              <td><strong>Security &amp; Privacy:</strong> Storing sensitive data on third-party servers requires strong encryption, two-factor authentication, and trust in the provider's security.</td>
             </tr>
             <tr>
-              <td><strong>Cloud Security</strong></td>
-              <td>Configuring and protecting data, identities, and workloads hosted on cloud providers (AWS, Azure, Google Cloud).</td>
-            </tr>
-            <tr>
-              <td><strong>Offensive Security (Red Teaming)</strong></td>
-              <td>Ethical hacking, penetration testing, and vulnerability assessments—simulating real attacks to find weaknesses first.</td>
-            </tr>
-            <tr>
-              <td><strong>Defensive Security (Blue Teaming)</strong></td>
-              <td>Monitoring Security Operations Centers (SOCs), analyzing logs, hunting threats, and responding to incidents.</td>
-            </tr>
-            <tr>
-              <td><strong>Digital Forensics &amp; Incident Response (DFIR)</strong></td>
-              <td>Investigating breaches to preserve legal evidence, trace attacker steps, and restore systems.</td>
-            </tr>
-            <tr>
-              <td><strong>Governance, Risk, and Compliance (GRC)</strong></td>
-              <td>Writing security policies, auditing risk, and ensuring compliance with laws like GDPR, HIPAA, and PCI-DSS.</td>
+              <td><strong>Global Reach:</strong> Apps and websites can be deployed across multiple regions worldwide so users experience minimal lag.</td>
+              <td><strong>Ongoing Costs:</strong> While upfront costs are low, monthly subscriptions and high data usage fees can add up over time.</td>
             </tr>
           </tbody>
         </table>
@@ -208,129 +210,33 @@
     </div>
   </section>
 
-  <section class="content-section" id="habits">
+  <section class="content-section animate-slide" id="conclusion">
     <div class="container">
-      <div class="section-header">
+        <div class="section-header animate-fade">
         <span class="section-number">06</span>
         <div class="section-content">
-          <h2>Essential Security Hygiene for Individuals</h2>
-          <p>Because human error is a primary factor in most breaches, basic daily habits provide the strongest defense:</p>
+          <h2>Conclusion</h2>
+          <p>Cloud computing has shifted technology from something we physically own on our desks to a utility we access seamlessly through the internet. By combining scalable cloud storage, flexible cloud service models (IaaS, PaaS, SaaS), and intuitive everyday applications, the cloud makes modern communication, education, entertainment, and innovation possible.</p>
+          <p>As technologies like Artificial Intelligence and the Internet of Things continue to grow, cloud computing will remain the invisible backbone keeping our digital world connected.</p>
         </div>
       </div>
-
-      <div class="habit-item">
-        <div class="habit-number">1</div>
-        <div class="habit-content">
-          <h4>Use a Password Manager</h4>
-          <p>Generate and store long, complex, unique passwords for every account.</p>
-        </div>
-      </div>
-      <div class="habit-item">
-        <div class="habit-number">2</div>
-        <div class="habit-content">
-          <h4>Enable MFA Everywhere</h4>
-          <p>Prioritize app-based authenticators or hardware security keys over SMS text codes.</p>
-        </div>
-      </div>
-      <div class="habit-item">
-        <div class="habit-number">3</div>
-        <div class="habit-content">
-          <h4>Keep Software Updated</h4>
-          <p>Turn on automatic updates for phones, computers, browsers, and routers.</p>
-        </div>
-      </div>
-      <div class="habit-item">
-        <div class="habit-number">4</div>
-        <div class="habit-content">
-          <h4>Verify Before Clicking</h4>
-          <p>Treat unexpected links and urgent payment requests with skepticism.</p>
-        </div>
-      </div>
-      <div class="habit-item">
-        <div class="habit-number">5</div>
-        <div class="habit-content">
-          <h4>Maintain Offline Backups</h4>
-          <p>Follow the 3-2-1 Backup Rule: 3 copies, 2 media types, 1 copy offsite or offline.</p>
-        </div>
+      <div class="section-image animate-fade">
+        <img src="photos/shield.jpg" alt="Cloud infrastructure" loading="lazy">
       </div>
     </div>
   </section>
 
-  <section class="content-section" id="careers">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-number">07</span>
-        <div class="section-content">
-          <h2>Careers in the Field</h2>
-          <p>Cybersecurity offers plenty of career paths—not all require heavy coding:</p>
-        </div>
-      </div>
-
-      <div class="grid">
-        <article class="grid-item">
-          <span class="career-tag">Blue Team</span>
-          <h3>Defenders</h3>
-          <p>Analysts who monitor networks and respond to attacks.</p>
-        </article>
-        <article class="grid-item">
-          <span class="career-tag">Red Team</span>
-          <h3>Ethical Hackers</h3>
-          <p>Specialists who legally test systems to find weak spots.</p>
-        </article>
-        <article class="grid-item">
-          <span class="career-tag">Architecture</span>
-          <h3>Builders</h3>
-          <p>Engineers who design secure cloud systems and apps.</p>
-        </article>
-        <article class="grid-item">
-          <span class="career-tag">Policy</span>
-          <h3>Risk Advisors</h3>
-          <p>Professionals focused on privacy laws and emergency planning.</p>
-        </article>
-      </div>
+  <!-- Cloud Works Popup -->
+  <div class="popup-overlay" id="cloudPopup">
+    <div class="popup">
+      <button class="popup-close" onclick="closePopup()">&times;</button>
+      <h3>How Cloud Computing Works</h3>
+      <p>Instead of owning physical servers and data centers, you access computing power, storage, and software over the internet from a cloud provider (AWS, Azure, Google Cloud). Your data is stored across multiple redundant servers in data centers worldwide, so it's always available, backed up, and scalable — you pay only for what you use, like electricity.</p>
+      <button class="popup-btn" onclick="closePopup()">Got it</button>
     </div>
-  </section>
+  </div>
 
-  <section class="content-section" id="future">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-number">08</span>
-        <div class="section-content">
-          <h2>The Future of Cybersecurity</h2>
-          <p>As technology evolves, both attackers and defenders are adapting to new battlegrounds:</p>
-        </div>
-      </div>
-
-      <div class="grid">
-        <article class="grid-item">
-          <h3>Artificial Intelligence</h3>
-          <p>Attackers use AI for deepfakes and polymorphic malware. Defenders use AI to analyze billions of security events and spot anomalies.</p>
-        </article>
-        <article class="grid-item">
-          <h3>Quantum Computing</h3>
-          <p>Future quantum computers could break today's encryption, driving a global transition toward Post-Quantum Cryptography (PQC).</p>
-        </article>
-        <article class="grid-item">
-          <h3>IoT Expansion</h3>
-          <p>Billions of smart home devices, medical implants, and connected vehicles expand the attack surface with millions of new entry points.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="content-section" id="video">
-    <div class="container">
-      <div class="video-section">
-        <h3>Watch: Cybersecurity Basics Explained</h3>
-        <div class="video-wrapper">
-          <iframe src="https://www.youtube.com/embed/inWWhr5tnEA" title="Cybersecurity Basics" allowfullscreen></iframe>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="content-section" id="widgets">
-    <div class="container">
+  <section class="content-section animate-slide" id="widgets">    <div class="container">
       <div class="widget-section">
         <h3>Share &amp; Like</h3>
         <div class="widget-buttons">
@@ -347,20 +253,20 @@
     </div>
   </section>
 
-  <section class="cta-section">
+  <section class="cta-section animate-slide">
     <div class="container">
-      <h2>Stay Informed, Stay Secure</h2>
-      <p>Cybersecurity isn't a one-time setup—it's an ongoing practice.</p>
+      <h2>Plug Into the Cloud</h2>
+      <p>Cloud computing turns technology into a utility you access through the internet &mdash; pay for what you use, scale as you grow.</p>
       <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-        <a href="gallery.html" class="btn">View Gallery</a>
-        <a href="blog.html" class="btn btn-secondary">Read Blog</a>
+        <a href="#applications" class="btn">Explore Applications</a>
+        <a href="#models" class="btn btn-secondary">Service Models</a>
       </div>
     </div>
   </section>
 
   <footer>
     <div class="container">
-      <p>Built as an educational resource on cybersecurity fundamentals</p>
+      <p>Built as an educational resource on cloud computing fundamentals</p>
     </div>
   </footer>
 
@@ -385,8 +291,8 @@
     function sharePage() {
       if (navigator.share) {
         navigator.share({
-          title: 'Cybersecurity Essentials',
-          text: 'Check out this in-depth guide to cybersecurity fundamentals!',
+          title: 'Cloud Computing: Powering the Modern Digital World',
+          text: 'Check out this guide to cloud computing &mdash; storage, IaaS, PaaS, SaaS, and everyday applications.',
           url: window.location.href
         }).catch(() => {});
       } else {
@@ -399,6 +305,32 @@
         }
       }
     }
+
+    function openPopup() {
+      const overlay = document.getElementById('cloudPopup');
+      const popup = overlay.querySelector('.popup');
+      popup.style.animation = '';
+      overlay.classList.add('open');
+      overlay.style.display = 'flex';
+    }
+
+    function closePopup() {
+      const overlay = document.getElementById('cloudPopup');
+      const popup = overlay.querySelector('.popup');
+      popup.style.animation = 'popupOut 0.3s ease-in forwards';
+      setTimeout(() => {
+        overlay.classList.remove('open');
+        overlay.style.display = 'none';
+        popup.style.animation = '';
+      }, 300);
+    }
+
+    // Close popup when clicking outside
+    document.getElementById('cloudPopup').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closePopup();
+      }
+    });
   </script>
 </body>
 </html>
